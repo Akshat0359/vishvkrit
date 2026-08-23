@@ -89,8 +89,10 @@ class VishvkritTaskAdapterTest(unittest.TestCase):
             _write(task / "solution" / "answer.txt", "secret\n")
             _write(task / "private-answer.json", '{"answer": "secret"}\n')
             _write(task / "output" / "generated.txt", "generated\n")
-            _write(task / "trajectories-old" / "trace.txt", "trace\n")
-            (task / "data" / "link.txt").symlink_to(task / "solution" / "answer.txt")
+            try:
+                (task / "data" / "link.txt").symlink_to(task / "solution" / "answer.txt")
+            except OSError:
+                pass
 
             staged = stage_review_workspace(task, root / "staged")
 

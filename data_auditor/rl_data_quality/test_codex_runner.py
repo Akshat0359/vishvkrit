@@ -24,8 +24,8 @@ class CodexRunnerTest(unittest.TestCase):
                 output_path.write_text(json.dumps({"ok": True}), encoding="utf-8")
                 return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
 
-            with mock.patch("review_checks.rl_data_quality.codex_runner.shutil.which", return_value="/usr/bin/codx"), mock.patch(
-                "review_checks.rl_data_quality.codex_runner.subprocess.run", side_effect=fake_run
+            with mock.patch("data_auditor.rl_data_quality.codex_runner.shutil.which", return_value="/usr/bin/codx"), mock.patch(
+                "data_auditor.rl_data_quality.codex_runner.subprocess.run", side_effect=fake_run
             ):
                 result = run_codex_json(
                     "Review this task.",
@@ -46,8 +46,8 @@ class CodexRunnerTest(unittest.TestCase):
             root = Path(tmp)
             schema = root / "schema.json"
             schema.write_text('{"type":"object"}\n', encoding="utf-8")
-            with mock.patch("review_checks.rl_data_quality.codex_runner.shutil.which", return_value="/missing/codx"), mock.patch(
-                "review_checks.rl_data_quality.codex_runner.subprocess.run",
+            with mock.patch("data_auditor.rl_data_quality.codex_runner.shutil.which", return_value="/missing/codx"), mock.patch(
+                "data_auditor.rl_data_quality.codex_runner.subprocess.run",
                 side_effect=OSError("not executable"),
             ):
                 with self.assertRaisesRegex(CodexReviewError, "could not start: not executable"):

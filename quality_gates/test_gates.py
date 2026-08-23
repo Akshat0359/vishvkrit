@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from format_check.gates import (
+from quality_gates.gates import (
     CheckContext,
     S3Object,
     _canonical_trace_url,
@@ -16,19 +16,13 @@ from format_check.gates import (
     _pr_task_dirs_found,
     _rubrics_schema,
     _s3_trace_structure,
-    TraceFileValidationResult,
-    _verify_trace_file,
-    check_agent_scores,
-    check_artifact_locations,
-    check_forbidden_files,
-    check_meta_description_quality,
-    check_nop_score,
-    check_one_shot_oracle_quality,
-    check_oracle_score,
-    check_required_files,
-    check_required_traces,
-    check_role_manifest_integrity,
-    validate_manifest,
+    _text_writes_reward,
+    _trace_download_manifest,
+    _trace_oracle_nop,
+    _trace_pass_rate,
+    _trace_roles,
+    _validate_traces_metadata,
+    build_gates,
     validate_s3_trace_structure,
 )
 from quality_gates.models import Report
