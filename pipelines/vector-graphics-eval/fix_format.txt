@@ -1,0 +1,72 @@
+Repair only the format or rubric-validation failures reported for the generated
+Vishvkrit Inkscape vector-reconstruction task at `{TASK_PATH}`.
+
+Preserve the task concept, reference PNG, oracle SVG, GUI-only computer-use
+environment, safety checks, and exact 50% deterministic plus 50% VLM scoring
+split. Do not weaken the deterministic metrics, SVG guards, rubric predicates,
+oracle behavior, or computer-mcp egress firewall.
+
+Preserve the reference-isolation contract: the byte-identical raster copies
+must exist only at `environment/resources/data/input.png` (readable only by the
+dedicated `referenceviewer` identity) and `tests/reference/input.png` (uploaded
+by Harbor only after the agent phase). Never copy the raster into the main
+image, main service, `/workspace`, `/downloads`, task-root `data/`, or another
+solver-visible location. Keep the viewer working directory mode 550 so `feh`
+cannot save an exported clone. Keep recorded screenshots in the sidecar-only
+volume, never the main service; keep transient capture files in a root-only
+directory and remove them immediately after reading. Preserve the supervised
+three-attempt `feh` startup, live-process plus visible-window checks, and
+post-Inkscape launch order.
+
+Keep at least 15 grouped binary rubric items and no more than five per group.
+The two rubric files must be byte-identical. Each predicate must be an objective
+yes/no question under 400 characters; each integer weight must be 1 through 5.
+
+Use the VLM rubrics only for strict, task-specific facts that generic pixel and
+edge metrics do not reliably understand: exact identity and count, readable
+text or data, completeness, connector endpoints and direction, topology,
+containment, layering, ordering, repetition logic, and concrete unwanted
+extras. Do not spend VLM rubric items on generic visual similarity such as
+overall composition, approximate size or placement, broad palette agreement,
+or generic fill/stroke/style resemblance.
+
+Every rubric fact must be visibly present in the original reference image. The
+reference image is the sole authority: do not invent criteria from the source
+SVG, task description, idea seed, metadata, common conventions, or an
+idealized reconstruction. If an object, label, relationship, or detail is not
+clearly visible in the reference, omit it from the rubrics.
+
+Award no easy presence points. Every item must test one independently
+falsifiable fact, and one unmet clause must make the whole item fail. For every
+predicate, a plausible near-miss must make it false while remaining broadly
+similar under generic image metrics. At least three predicates must explicitly
+test integrity against an extra, duplicate, omission, wrong count, reversed
+relationship, or contradictory visible element. Use positive pass conditions,
+not negative weights. Do not duplicate one fact across multiple rubrics or
+bundle separable facts into a broad checklist.
+
+Keep at least 12 concrete artwork-specific phrases in
+`tests/verifier_config.json` under `rubric_specificity_terms`. Every predicate
+must repeat at least one phrase exactly, each group must use at least four
+distinct phrases, and the full rubric set must use at least 12. Replace generic
+anchors with named visible objects, text, colors, relationships, or placements.
+
+Preserve:
+
+```
+schema_version = "1.2"
+group = "general"
+artifacts = [{ source = "/workspace/output.svg", destination = "output/output.svg" }]
+```
+
+Preserve the exact non-secret `[verifier.env]` placeholders for
+`OPENROUTER_API_KEY` and `LLM_JUDGE_API_KEY`. Keep
+`[environment].allow_internet = true` for the VLM verifier. Solver internet
+access remains prohibited by the instructions and by computer-mcp's
+`BLOCK_EXTERNAL_EGRESS=1` firewall.
+
+Do not add a `[traces]` table; the pipeline writes it after calibration.
+
+Prior failure:
+
+{FEEDBACK}

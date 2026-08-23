@@ -1,0 +1,254 @@
+{
+  "action": "step",
+  "ok": true,
+  "step": 2,
+  "action_name": "hexgl-20s-click-continue-load",
+  "name": "step-002",
+  "duration": 7000,
+  "startState": {
+    "generic": {
+      "url": "http://127.0.0.1:8765/index.html",
+      "title": "HexGL by BKcore",
+      "viewport": {
+        "width": 1024,
+        "height": 620,
+        "devicePixelRatio": 1
+      },
+      "activeElement": {
+        "tagName": "BODY",
+        "id": null,
+        "className": ""
+      },
+      "canvases": [],
+      "timestamp": "2026-06-29T06:27:27.190Z"
+    },
+    "custom": {
+      "visibleStep": "step-2",
+      "canvases": 0,
+      "bodyText": "Click/Touch to continue."
+    }
+  },
+  "endState": {
+    "generic": {
+      "url": "http://127.0.0.1:8765/index.html",
+      "title": "HexGL by BKcore",
+      "viewport": {
+        "width": 1024,
+        "height": 620,
+        "devicePixelRatio": 1
+      },
+      "activeElement": {
+        "tagName": "BODY",
+        "id": null,
+        "className": ""
+      },
+      "canvases": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 620,
+          "clientWidth": 1024,
+          "clientHeight": 620,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 620,
+          "clientWidth": 1024,
+          "clientHeight": 620,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "timestamp": "2026-06-29T06:27:34.462Z"
+    },
+    "custom": {
+      "visibleStep": "step-4",
+      "canvases": 2,
+      "bodyText": ""
+    }
+  },
+  "captures": [
+    {
+      "at": 0,
+      "path": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-continue-load/002-hexgl-20s-click-continue-load-00000ms.png",
+      "state": {
+        "generic": {
+          "url": "http://127.0.0.1:8765/index.html",
+          "title": "HexGL by BKcore",
+          "viewport": {
+            "width": 1024,
+            "height": 620,
+            "devicePixelRatio": 1
+          },
+          "activeElement": {
+            "tagName": "BODY",
+            "id": null,
+            "className": ""
+          },
+          "canvases": [],
+          "timestamp": "2026-06-29T06:27:27.198Z"
+        },
+        "custom": {
+          "visibleStep": "step-2",
+          "canvases": 0,
+          "bodyText": "Click/Touch to continue."
+        }
+      }
+    },
+    {
+      "at": 1500,
+      "path": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-continue-load/002-hexgl-20s-click-continue-load-01500ms.png",
+      "state": {
+        "generic": {
+          "url": "http://127.0.0.1:8765/index.html",
+          "title": "HexGL by BKcore",
+          "viewport": {
+            "width": 1024,
+            "height": 620,
+            "devicePixelRatio": 1
+          },
+          "activeElement": {
+            "tagName": "BODY",
+            "id": null,
+            "className": ""
+          },
+          "canvases": [
+            {
+              "index": 0,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "index": 1,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "timestamp": "2026-06-29T06:27:28.994Z"
+        },
+        "custom": {
+          "visibleStep": "step-4",
+          "canvases": 2,
+          "bodyText": ""
+        }
+      }
+    },
+    {
+      "at": 3500,
+      "path": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-continue-load/002-hexgl-20s-click-continue-load-03500ms.png",
+      "state": {
+        "generic": {
+          "url": "http://127.0.0.1:8765/index.html",
+          "title": "HexGL by BKcore",
+          "viewport": {
+            "width": 1024,
+            "height": 620,
+            "devicePixelRatio": 1
+          },
+          "activeElement": {
+            "tagName": "BODY",
+            "id": null,
+            "className": ""
+          },
+          "canvases": [
+            {
+              "index": 0,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "index": 1,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "timestamp": "2026-06-29T06:27:30.948Z"
+        },
+        "custom": {
+          "visibleStep": "step-4",
+          "canvases": 2,
+          "bodyText": ""
+        }
+      }
+    },
+    {
+      "at": 7000,
+      "path": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-continue-load/002-hexgl-20s-click-continue-load-07000ms.png",
+      "state": {
+        "generic": {
+          "url": "http://127.0.0.1:8765/index.html",
+          "title": "HexGL by BKcore",
+          "viewport": {
+            "width": 1024,
+            "height": 620,
+            "devicePixelRatio": 1
+          },
+          "activeElement": {
+            "tagName": "BODY",
+            "id": null,
+            "className": ""
+          },
+          "canvases": [
+            {
+              "index": 0,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "index": 1,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "timestamp": "2026-06-29T06:27:34.415Z"
+        },
+        "custom": {
+          "visibleStep": "step-4",
+          "canvases": 2,
+          "bodyText": ""
+        }
+      }
+    }
+  ],
+  "commands": [],
+  "clicks": [
+    {
+      "at": 100,
+      "x": 512,
+      "y": 310,
+      "button": "left",
+      "clickCount": 1
+    }
+  ],
+  "resultPath": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-continue-load/002-hexgl-20s-click-continue-load.json",
+  "sessionDir": "/Users/dhamma/code/test2/recordings/action-harness-run-2026-06-29T06-27-09-121Z",
+  "outputDir": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-continue-load",
+  "responsePath": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-continue-load/response.json"
+}

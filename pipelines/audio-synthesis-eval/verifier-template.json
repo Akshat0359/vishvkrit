@@ -1,0 +1,14 @@
+{
+  "authoritative_commit": "7fbff938171a9284386467c824746f59a32a9d6f",
+  "rubric_items": 18,
+  "rubric_total_weight": 70,
+  "version": "audio-smoke-verifier/1",
+  "files": {
+    "environment/Dockerfile": "64990e2db75e4b83bd6d241ac49da7db9e8937aab609b070c5d293f3221c15bb",
+    "environment/schema.json": "87b85a545c16a6a5f7c6905d3c92556d2ae16efcdad696d31334435a07fb6574",
+    "rubrics/rubrics.json": "bdcac12aecb938fd3f77a6c479257c6cdcc85233065189e2c9505e09ef7271c6",
+    "tests/rubrics.json": "bdcac12aecb938fd3f77a6c479257c6cdcc85233065189e2c9505e09ef7271c6",
+    "tests/test.sh": "6f3d1028ba797436a4ba0e533a21d7fe270cea826b92ce443ae1c0dcc9b2a087",
+    "tests/test_outputs.py": "4b64bf0e62c4779d9e62d0b05e4f7a1a2d03109759c68a6709a3adadc6242b7d"
+  }
+}

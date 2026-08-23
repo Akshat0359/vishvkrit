@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="504.78363"
+   height="413.45047"
+   id="svg2934"
+   version="1.1"
+   inkscape:version="0.47 r22583"
+   sodipodi:docname="Diagramme_etat_processus_simple.svg">
+  <defs
+     id="defs2936">
+    <marker
+       inkscape:stockid="Arrow2Lstart"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow2Lstart"
+       style="overflow:visible">
+      <path
+         id="path4197"
+         style="font-size:12px;fill-rule:evenodd;stroke-width:0.625;stroke-linejoin:round"
+         d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z"
+         transform="matrix(1.1,0,0,1.1,1.1,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="TriangleOutM"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="TriangleOutM"
+       style="overflow:visible">
+      <path
+         id="path4325"
+         d="m 5.77,0 -8.65,5 0,-10 8.65,5 z"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;marker-start:none"
+         transform="scale(0.4,0.4)" />
+    </marker>
+    <marker
+       inkscape:stockid="TriangleOutL"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="TriangleOutL"
+       style="overflow:visible">
+      <path
+         id="path4322"
+         d="m 5.77,0 -8.65,5 0,-10 8.65,5 z"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;marker-start:none"
+         transform="scale(0.8,0.8)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow2Mend"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow2Mend"
+       style="overflow:visible">
+      <path
+         id="path4206"
+         style="font-size:12px;fill-rule:evenodd;stroke-width:0.625;stroke-linejoin:round"
+         d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z"
+         transform="scale(-0.6,-0.6)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow2Lend"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow2Lend"
+       style="overflow:visible">
+      <path
+         id="path4200"
+         style="font-size:12px;fill-rule:evenodd;stroke-width:0.625;stroke-linejoin:round"
+         d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z"
+         transform="matrix(-1.1,0,0,-1.1,-1.1,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow1Lend"
+       style="overflow:visible">
+      <path
+         id="path4182"
+         d="M 0,0 5,-5 -12.5,0 5,5 0,0 z"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;marker-start:none"
+         transform="matrix(-0.8,0,0,-0.8,-10,0)" />
+    </marker>
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       id="perspective2942" />
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.70710678"
+     inkscape:cx="120.828"
+     inkscape:cy="205.49073"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1221"
+     inkscape:window-height="980"
+     inkscape:window-x="85"
+     inkscape:window-y="23"
+     inkscape:window-maximized="0" />
+  <metadata
+     id="metadata2939">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-141.58821,-6.9447217)">
+    <rect
+       style="fill:#f1f8dd;fill-opacity:1;stroke:none"
+       id="rect3686"
+       width="503.92871"
+       height="116.47662"
+       x="142.02458"
+       y="6.9447217" />
+    <rect
+       y="117.97431"
+       x="141.9646"
+       height="302.42087"
+       width="503.9256"
+       id="rect3934"
+       style="fill:#e7ffcd;fill-opacity:1;stroke:none" />
+    <text
+       xml:space="preserve"
+       style="font-size:16px;font-style:normal;font-weight:normal;text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;font-family:Bitstream Vera Sans"
+       x="232.01215"
+       y="403.83899"
+       id="text3973"><tspan
+         sodipodi:role="line"
+         x="232.01215"
+         y="403.83899"
+         style="font-size:22px;font-weight:bold;fill:#313131;fill-opacity:1;-inkscape-font-specification:Bitstream Vera Sans Bold"
+         id="tspan3722">Mémoire vive</tspan></text>
+    <path
+       sodipodi:type="arc"
+       style="fill:#fffecd;fill-opacity:1;stroke:#9f9f9f;stroke-width:1;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
+       id="use3710"
+       sodipodi:cx="217.68787"
+       sodipodi:cy="69.483757"
+       sodipodi:rx="47.982246"
+       sodipodi:ry="22.223356"
+       d="m 265.67011,69.483757 c 0,12.273621 -21.48238,22.223356 -47.98224,22.223356 -26.49987,0 -47.98225,-9.949735 -47.98225,-22.223356 0,-12.273621 21.48238,-22.223356 47.98225,-22.223356 26.49986,0 47.98224,9.949735 47.98224,22.223356 z"
+       transform="matrix(1.8876913,0,0,1.6300009,-26.979781,213.04958)" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#use3710"
+       id="use3712"
+       transform="translate(-127.67481,-264.06019)"
+       width="143.77336"
+       height="11.755778" />
+    <text
+       xml:space="preserve"
+       style="font-size:12px;font-style:normal;font-weight:normal;fill:#353232;fill-opacity:1;stroke:none;font-family:Bitstream Vera Sans"
+       x="206.4731"
+       y="67.467216"
+       id="text4030"><tspan
+         style="font-size:14px;font-weight:bold;fill:#353232;fill-opacity:1;-inkscape-font-specification:Bitstream Vera Sans Bold"
+         sodipodi:role="line"
+         id="tspan4032"
+         x="206.4731"
+         y="67.467216">Initialisation</tspan></text>
+    <use
+       x="0"
+       y="0"
+       xlink:href="#use3712"
+       id="use3714"
+       transform="translate(279.52811,4.5504805e-8)"
+       width="143.77336"
+       height="11.755778" />
+    <text
+       xml:space="preserve"
+       style="font-size:12px;font-style:normal;font-weight:normal;fill:#353232;fill-opacity:1;stroke:none;font-family:Bitstream Vera Sans"
+       x="504.61548"
+       y="67.74749"
+       id="text4034"><tspan
+         sodipodi:role="line"
+         x="504.61548"
+         y="67.74749"
+         id="tspan4038"
+         style="font-size:14px;font-weight:bold;fill:#353232;fill-opacity:1;-inkscape-font-specification:Bitstream Vera Sans Bold">Terminé</tspan></text>
+    <path
+       sodipodi:type="arc"
+       style="fill:#fffecd;fill-opacity:1;stroke:#9f9f9f;stroke-width:1;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"
+       id="use3718"
+       sodipodi:cx="217.68787"
+       sodipodi:cy="69.483757"
+       sodipodi:rx="47.982246"
+       sodipodi:ry="22.223356"
+       d="m 265.67011,69.483757 c 0,12.273621 -21.48238,22.223356 -47.98224,22.223356 -26.49987,0 -47.98225,-9.949735 -47.98225,-22.223356 0,-12.273621 21.48238,-22.223356 47.98225,-22.223356 26.49986,0 47.98224,9.949735 47.98224,22.223356 z"
+       transform="matrix(1.8876913,0,0,1.518846,-154.65459,69.728345)" />
+    <text
+       xml:space="preserve"
+       style="font-size:12px;font-style:normal;font-weight:normal;text-align:center;text-anchor:middle;fill:#353232;fill-opacity:1;stroke:none;font-family:Bitstream Vera Sans"
+       x="384.24167"
+       y="321.64606"
+       id="text4062"><tspan
+         sodipodi:role="line"
+         x="384.24167"
+         y="321.64606"
+         id="tspan4070"
+         style="font-size:14px;font-weight:bold;fill:#353232;fill-opacity:1;-inkscape-font-specification:Bitstream Vera Sans Bold">Élu</tspan><tspan
+         sodipodi:role="line"
+         x="384.24167"
+         y="339.14606"
+         style="font-size:14px;font-weight:bold;fill:#353232;fill-opacity:1;-inkscape-font-specification:Bitstream Vera Sans Bold"
+         id="tspan2885">(exécution)</tspan></text>
+    <use
+       x="0"
+       y="0"
+       xlink:href="#use3718"
+       id="use3720"
+       transform="translate(279.52811,0.07378836)"
+       width="143.77336"
+       height="11.755778" />
+    <text
+       xml:space="preserve"
+       style="font-size:12px;font-style:normal;font-weight:normal;text-align:center;text-anchor:middle;fill:#353232;fill-opacity:1;stroke:none;font-family:Bitstream Vera Sans"
+       x="535.80103"
+       y="170.44955"
+       id="text4099"><tspan
+         sodipodi:role="line"
+         id="tspan4101"
+         x="535.80103"
+         y="170.44955"
+         style="font-size:14px;font-weight:bold;fill:#353232;fill-opacity:1;-inkscape-font-specification:Bitstream Vera Sans Bold">Endormi</tspan><tspan
+         sodipodi:role="line"
+         x="535.80103"
+         y="187.94955"
+         id="tspan4103"
+         style="font-size:14px;font-weight:bold;fill:#353232;fill-opacity:1;-inkscape-font-specification:Bitstream Vera Sans Bold">(bloqué)</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:11.58361721px;font-style:normal;font-weight:normal;text-align:center;text-anchor:middle;fill:#353232;fill-opacity:1;stroke:none;font-family:Bitstream Vera Sans"
+       x="247.3806"
+       y="177.63063"
+       id="use4105"
+       transform="scale(1.0359459,0.96530142)"><tspan
+         style="font-size:13.51422024px;font-weight:bold;fill:#353232;fill-opacity:1;-inkscape-font-specification:Bitstream Vera Sans Bold"
+         sodipodi:role="line"
+         id="tspan2893"
+         x="247.3806"
+         y="177.63063">Prêt</tspan><tspan
+         style="font-size:13.51422024px;font-weight:bold;fill:#353232;fill-opacity:1;-inkscape-font-specification:Bitstream Vera Sans Bold"
+         id="tspan2895"
+         sodipodi:role="line"
+         x="247.3806"
+         y="194.52341">(en attente)</tspan></text>
+    <path
+       sodipodi:nodetypes="cc"
+       id="use3688"
+       d="m 142.01466,117.56842 503.93073,-0.0893"
+       style="fill:none;stroke:#333333;stroke-width:0.8528924px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    <text
+       xml:space="preserve"
+       style="font-size:12px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;font-family:Bitstream Vera Sans"
+       x="70.710678"
+       y="68.103348"
+       id="text3924"
+       transform="translate(180.53347,510.36555)"><tspan
+         sodipodi:role="line"
+         id="tspan3926"
+         x="70.710678"
+         y="68.103348" /><tspan
+         sodipodi:role="line"
+         id="tspan3928"
+         x="70.710678"
+         y="83.103348" /></text>
+    <path
+       style="fill:#f1f8dd;fill-opacity:1;stroke:#000000;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;marker-end:url(#Arrow2Lend)"
+       d="m 256.24648,103.38153 0,32.04078"
+       id="path4130" />
+    <path
+       style="fill:#f1f8dd;fill-opacity:1;stroke:#000000;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;marker-end:url(#Arrow2Lend)"
+       d="m 161.30874,-355.05586 106.06601,-71.81553"
+       id="path4326"
+       transform="translate(180.53347,510.36555)"
+       sodipodi:nodetypes="cc" />
+    <path
+       sodipodi:nodetypes="cc"
+       id="path4522"
+       d="m 352.6325,175.48602 85.75145,-0.11214"
+       style="fill:#f1f8dd;fill-opacity:1;stroke:#000000;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;marker-start:url(#Arrow2Lstart);marker-end:none" />
+    <path
+       style="fill:#f1f8dd;fill-opacity:1;stroke:#000000;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;marker-start:url(#Arrow2Lstart);marker-end:url(#Arrow2Lend)"
+       d="m 261.453,216.34184 61.87185,76.23495"
+       id="path4912" />
+    <path
+       id="path2899"
+       d="m 492.32061,211.17645 -57.62369,79.49467"
+       style="fill:#f1f8dd;fill-opacity:1;stroke:#000000;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0;marker-start:url(#Arrow2Lstart);marker-end:url(#Arrow2Lend)" />
+  </g>
+</svg>

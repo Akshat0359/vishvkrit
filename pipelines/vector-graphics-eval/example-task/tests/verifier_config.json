@@ -1,0 +1,26 @@
+{
+  "judge_model": "google/gemini-3.6-flash",
+  "judge_max_tokens": 5000,
+  "judge_timeout_sec": 240,
+  "deterministic_weight": 0.5,
+  "vlm_weight": 0.5,
+  "rubric_specificity_terms": [
+    "Initialisation oval",
+    "Terminé oval",
+    "Prêt (en attente)",
+    "Endormi (bloqué)",
+    "Élu (exécution)",
+    "Mémoire vive heading",
+    "upper pale cream band",
+    "lower pale green field",
+    "horizontal gray divider",
+    "centered vertical arrow",
+    "diagonal arrow to Terminé",
+    "horizontal left arrow",
+    "left bidirectional arrows",
+    "right bidirectional arrows",
+    "gray oval outlines",
+    "black triangular arrowheads",
+    "bold dark labels"
+  ]
+}

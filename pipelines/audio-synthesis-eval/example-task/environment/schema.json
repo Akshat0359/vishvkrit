@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audio source usage manifest",
+  "description": "The sources array must contain exactly one row for every supplied audio file using its exact filename.",
+  "type": "object",
+  "required": [
+    "sources"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "sources": {
+      "type": "array",
+      "minItems": 22,
+      "maxItems": 22,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "intervals",
+          "principal_transformations"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "type": "string",
+            "pattern": "^.+\\.(?:aif|aiff|flac|m4a|mp3|ogg|wav)$"
+          },
+          "intervals": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "object",
+              "description": "end_seconds must be greater than start_seconds. Both values must fall inside final_mix.wav.",
+              "required": [
+                "start_seconds",
+                "end_seconds"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "start_seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "end_seconds": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "track": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "operation": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "principal_transformations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

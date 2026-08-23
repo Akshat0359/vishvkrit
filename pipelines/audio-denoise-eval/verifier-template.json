@@ -1,0 +1,13 @@
+{
+  "authoritative_commit": "denoise-pipeline-v2-template",
+  "rubric_items": 18,
+  "rubric_total_weight": 50,
+  "version": "denoise-verifier/5",
+  "files": {
+    "environment/Dockerfile": "129aa7121c313493c34e930fe0a79d4a0d8231e704db2144f07a3db6cb6d8c39",
+    "rubrics/rubrics.json": "ef11cefd3b65b9217cea8abe317ed68b08652b1e37d85390f3afd621a213fc08",
+    "tests/rubrics.json": "ef11cefd3b65b9217cea8abe317ed68b08652b1e37d85390f3afd621a213fc08",
+    "tests/test.sh": "aed00d4e10f6a5be26c28460c73bd80255449c0fed0dbd951deaac156211ebae",
+    "tests/test_outputs.py": "ac9e324897a9d9e4ebbed2e63a2848f1b117ba6d11f27b73a6a3bb8d70b4dd51"
+  }
+}

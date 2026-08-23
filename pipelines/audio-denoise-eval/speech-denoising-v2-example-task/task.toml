@@ -1,0 +1,50 @@
+schema_version = "1.2"
+group = "audio-editing"
+client_category = 8
+artifacts = ["/app/output"]
+
+[task]
+name = "harbor/speech-denoising-v2-example-task"
+description = "Denoise and reorder three shuffled speech segments from a LibriSpeech recording into a coherent output."
+keywords = ["speech-enhancement", "noise-reduction", "audio-processing", "signal-processing", "denoising"]
+
+[[sources]]
+source_name = "LibriSpeech speech segments in noise"
+source_url = ""
+source_type = "synthetic-audio"
+source_license = "CC-BY-4.0"
+source_revision = "candidate:speech-denoising-v2-example"
+source_provenance = "Three 13-second segments from a single LibriSpeech speaker, shuffled and mixed with background noise. Solver must denoise and determine correct ordering."
+derived_files = []
+notes = "The solver receives three shuffled noisy segments. The clean reference is hidden."
+
+[metadata]
+difficulty = "hard"
+category = "audio-&-video-technicians"
+subcategory = "speech-enhancement"
+modalities = ["text", "audio"]
+action_kinds = ["terminal"]
+coding_actions = true
+grading = "hybrid-deterministic-audio-rubric-judge"
+
+[verifier]
+timeout_sec = 1800.0
+
+[verifier.env]
+OPENROUTER_API_KEY = "${OPENROUTER_API_KEY}"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 2400.0
+cpus = 8
+memory_mb = 16384
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+workdir = "/app"
+mcp_servers = []
+
+[environment.env]
+[solution.env]

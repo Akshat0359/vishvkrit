@@ -1,0 +1,226 @@
+{
+  "ok": true,
+  "action": "stop",
+  "action_name": "sunnyland-30s-stop",
+  "sessionDir": "/Users/dhamma/code/test2/recordings/sunnyland-platformer-30s",
+  "screenshot": "/Users/dhamma/code/test2/state/output/sunnyland-30s-stop/999-final.png",
+  "state": {
+    "generic": {
+      "url": "file:///Users/dhamma/code/test2/sunnyland-platformer/index.html",
+      "title": "",
+      "viewport": {
+        "width": 1024,
+        "height": 620,
+        "devicePixelRatio": 1
+      },
+      "activeElement": {
+        "tagName": "BODY",
+        "id": null,
+        "className": ""
+      },
+      "canvases": [
+        {
+          "index": 0,
+          "width": 2048,
+          "height": 1152,
+          "clientWidth": 1024,
+          "clientHeight": 576,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "timestamp": "2026-06-29T06:19:33.212Z"
+    },
+    "custom": {
+      "player": {
+        "x": 100,
+        "y": 224,
+        "vx": 0,
+        "vy": 0,
+        "onGround": true
+      },
+      "camera": {
+        "x": 0,
+        "y": -4
+      },
+      "gems": {
+        "remaining": 42,
+        "collected": 0,
+        "positions": [
+          {
+            "x": 288,
+            "y": 48
+          },
+          {
+            "x": 304,
+            "y": 48
+          },
+          {
+            "x": 320,
+            "y": 48
+          },
+          {
+            "x": 288,
+            "y": 64
+          },
+          {
+            "x": 304,
+            "y": 64
+          },
+          {
+            "x": 320,
+            "y": 64
+          },
+          {
+            "x": 288,
+            "y": 80
+          },
+          {
+            "x": 304,
+            "y": 80
+          },
+          {
+            "x": 320,
+            "y": 80
+          },
+          {
+            "x": 1824,
+            "y": 128
+          },
+          {
+            "x": 1856,
+            "y": 128
+          },
+          {
+            "x": 1824,
+            "y": 144
+          },
+          {
+            "x": 1856,
+            "y": 144
+          },
+          {
+            "x": 1824,
+            "y": 160
+          },
+          {
+            "x": 1856,
+            "y": 160
+          },
+          {
+            "x": 1776,
+            "y": 176
+          },
+          {
+            "x": 1824,
+            "y": 176
+          },
+          {
+            "x": 1856,
+            "y": 176
+          },
+          {
+            "x": 1904,
+            "y": 176
+          },
+          {
+            "x": 1792,
+            "y": 192
+          },
+          {
+            "x": 1888,
+            "y": 192
+          },
+          {
+            "x": 1808,
+            "y": 208
+          },
+          {
+            "x": 1824,
+            "y": 208
+          },
+          {
+            "x": 1840,
+            "y": 208
+          },
+          {
+            "x": 1856,
+            "y": 208
+          },
+          {
+            "x": 1872,
+            "y": 208
+          },
+          {
+            "x": 1280,
+            "y": 272
+          },
+          {
+            "x": 1296,
+            "y": 272
+          },
+          {
+            "x": 1312,
+            "y": 272
+          },
+          {
+            "x": 1328,
+            "y": 272
+          },
+          {
+            "x": 1280,
+            "y": 288
+          },
+          {
+            "x": 1296,
+            "y": 288
+          },
+          {
+            "x": 1312,
+            "y": 288
+          },
+          {
+            "x": 1328,
+            "y": 288
+          },
+          {
+            "x": 704,
+            "y": 496
+          },
+          {
+            "x": 720,
+            "y": 496
+          },
+          {
+            "x": 704,
+            "y": 512
+          },
+          {
+            "x": 720,
+            "y": 512
+          },
+          {
+            "x": 1248,
+            "y": 528
+          },
+          {
+            "x": 1264,
+            "y": 528
+          },
+          {
+            "x": 1248,
+            "y": 544
+          },
+          {
+            "x": 1264,
+            "y": 544
+          }
+        ]
+      },
+      "hearts": 3
+    }
+  },
+  "video": "/Users/dhamma/code/test2/recordings/sunnyland-platformer-30s/video/page@9ebcef7e7ee7c2d25fb121727d66e49c.webm",
+  "outputDir": "/Users/dhamma/code/test2/state/output/sunnyland-30s-stop",
+  "responsePath": "/Users/dhamma/code/test2/state/output/sunnyland-30s-stop/response.json"
+}

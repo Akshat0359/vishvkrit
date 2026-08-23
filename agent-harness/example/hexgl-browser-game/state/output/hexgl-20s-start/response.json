@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "action": "start",
+  "action_name": "hexgl-20s-start",
+  "sessionDir": "/Users/dhamma/code/test2/recordings/action-harness-run-2026-06-29T06-26-30-602Z",
+  "outputRoot": "/Users/dhamma/code/test2/state/output",
+  "videoDir": "/Users/dhamma/code/test2/recordings/action-harness-run-2026-06-29T06-26-30-602Z/video",
+  "screenshot": "/Users/dhamma/code/test2/state/output/hexgl-20s-start/000-initial.png",
+  "state": {
+    "generic": {
+      "url": "http://127.0.0.1:8765/index.html",
+      "title": "HexGL by BKcore",
+      "viewport": {
+        "width": 1024,
+        "height": 620,
+        "devicePixelRatio": 1
+      },
+      "activeElement": {
+        "tagName": "BODY",
+        "id": null,
+        "className": ""
+      },
+      "canvases": [],
+      "timestamp": "2026-06-29T06:26:31.755Z"
+    },
+    "custom": {
+      "title": "HexGL by BKcore",
+      "visibleStep": "step-1",
+      "startText": "Start",
+      "canvases": 0,
+      "bodyText": "START\nCONTROLS: KEYBOARD\nQUALITY: VERY HIGH\nHUD: ON\nCREDITS"
+    }
+  },
+  "outputDir": "/Users/dhamma/code/test2/state/output/hexgl-20s-start",
+  "responsePath": "/Users/dhamma/code/test2/state/output/hexgl-20s-start/response.json"
+}

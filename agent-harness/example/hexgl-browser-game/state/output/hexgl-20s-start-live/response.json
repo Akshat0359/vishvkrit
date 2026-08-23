@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "action": "start",
+  "action_name": "hexgl-20s-start-live",
+  "sessionDir": "/Users/dhamma/code/test2/recordings/action-harness-run-2026-06-29T06-27-09-121Z",
+  "outputRoot": "/Users/dhamma/code/test2/state/output",
+  "videoDir": "/Users/dhamma/code/test2/recordings/action-harness-run-2026-06-29T06-27-09-121Z/video",
+  "screenshot": "/Users/dhamma/code/test2/state/output/hexgl-20s-start-live/000-initial.png",
+  "state": {
+    "generic": {
+      "url": "http://127.0.0.1:8765/index.html",
+      "title": "HexGL by BKcore",
+      "viewport": {
+        "width": 1024,
+        "height": 620,
+        "devicePixelRatio": 1
+      },
+      "activeElement": {
+        "tagName": "BODY",
+        "id": null,
+        "className": ""
+      },
+      "canvases": [],
+      "timestamp": "2026-06-29T06:27:10.170Z"
+    }
+  },
+  "outputDir": "/Users/dhamma/code/test2/state/output/hexgl-20s-start-live",
+  "responsePath": "/Users/dhamma/code/test2/state/output/hexgl-20s-start-live/response.json"
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "group": "denoising_quality",
+    "guidance": "Judge how thoroughly background noise was eliminated and whether the speech signal survived intact. Any audible residual noise or processing damage is a failure.",
+    "items": [
+      {
+        "name": "speech_audibility_preserved",
+        "predicate": "Does the target speaker remain clearly audible throughout the output without being muffled or removed?",
+        "weight": 5
+      },
+      {
+        "name": "musical_noise_absent",
+        "predicate": "Is the output free of warbling or flanging artefacts that were not present in the input?",
+        "weight": 5
+      },
+      {
+        "name": "residual_noise_failure",
+        "predicate": "Is background noise or babble still audible anywhere in the output including during pauses between words?",
+        "weight": -23
+      },
+      {
+        "name": "clipping_failure",
+        "predicate": "Is the output free of digital clipping or sudden level jumps introduced by the processing?",
+        "weight": -12
+      },
+      {
+        "name": "comb_filter_failure",
+        "predicate": "Is the output free of metallic resonance or hollow phasing introduced by the denoising process?",
+        "weight": -14
+      },
+      {
+        "name": "noise_floor_consistent",
+        "predicate": "Does the background noise level stay uniform across the output rather than pulsing in and out between words?",
+        "weight": 5
+      },
+      {
+        "name": "output_format_valid",
+        "predicate": "Is the output a readable WAV file at the correct sample rate and approximately the same duration as the input?",
+        "weight": 3
+      }
+    ]
+  },
+  {
+    "group": "signal_processing_approach",
+    "guidance": "Assess whether the solver chose a principled method and applied it correctly. Accept different techniques when the audible result is good.",
+    "items": [
+      {
+        "name": "frequency_balance_degraded",
+        "predicate": "Is the tonal balance of the output clearly degraded compared to the clean reference with audible tinny or hollow coloration not present in the reference?",
+        "weight": -10
+      },
+      {
+        "name": "spectral_detail_retained",
+        "predicate": "Are consonants and high-frequency speech cues still present in the output rather than being smeared by over-aggressive filtering?",
+        "weight": 5
+      },
+      {
+        "name": "gain_floor_failure",
+        "predicate": "Is the output free of an obvious gain-floor artifact where noise-only segments are completely silent but voiced segments have audible residual noise?",
+        "weight": -10
+      },
+      {
+        "name": "noise_gate_pumping_failure",
+        "predicate": "Does the background noise level remain steady throughout the recording without audible pulsing or swelling in sync with the speaker's voice?",
+        "weight": 4
+      },
+      {
+        "name": "temporal_continuity",
+        "predicate": "Does the denoised speech flow continuously without audible cuts or gating between syllables?",
+        "weight": 4
+      },
+      {
+        "name": "loudness_appropriate",
+        "predicate": "Is the output loudness within a reasonable range relative to the input rather than being drastically louder or near-silent?",
+        "weight": 4
+      }
+    ]
+  },
+  {
+    "group": "perceptual_naturalness",
+    "guidance": "Judge the overall listening experience of the denoised output and the correctness of segment ordering. A technically correct but unnaturally ordered or poorly joined result should score lower here.",
+    "items": [
+      {
+        "name": "speech_naturalness",
+        "predicate": "Does the denoised speech sound like a natural human voice matching the clean reference without robotic or metallic processing artifacts?",
+        "weight": 5
+      },
+      {
+        "name": "intelligibility_improved",
+        "predicate": "Is the speech significantly more intelligible in the output than in the noisy input?",
+        "weight": -8
+      },
+      {
+        "name": "over_suppression_absent",
+        "predicate": "Does the voice retain natural formant resonance and vocal warmth without the muffled or hollow quality caused by over-aggressive noise suppression?",
+        "weight": 5
+      },
+      {
+        "name": "segment_order_correct",
+        "predicate": "Does the output arrange the speech in a coherent sequential order that flows naturally without abrupt narrative jumps or repeated content?",
+        "weight": 5
+      },
+      {
+        "name": "segment_boundaries_seamless",
+        "predicate": "Are the transitions between the three denoised segments free of unnatural gaps or abrupt level changes?",
+        "weight": -4
+      }
+    ]
+  }
+]

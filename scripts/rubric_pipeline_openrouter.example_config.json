@@ -1,0 +1,24 @@
+{
+  "retries": 3,
+  "model": "google/gemini-3.5-flash",
+  "negative_predicate_count": 20,
+  "positive_predicate_count": 45,
+  "videos": [
+    {
+      "type": "oracle",
+      "path": "/Users/dhamma/code/vishvkrit/cruft/fm/video_games/3dac1a-respawn-and-rejoin-journey/videos/2662a5e5304ebb2c468b3783.webm"
+    },
+    {
+      "type": "solver",
+      "path": "/Users/dhamma/code/vishvkrit/cruft/fm/video_games/3dac1a-respawn-and-rejoin-journey/videos/a66b59f8e3934d84b511a526.webm"
+    },
+    {
+      "type": "solver",
+      "path": "/Users/dhamma/code/vishvkrit/cruft/fm/video_games/3dac1a-respawn-and-rejoin-journey/videos/c9671f180fc499a3d561d7d5.webm"
+    },
+    {
+      "type": "solver",
+      "path": "/Users/dhamma/code/vishvkrit/cruft/fm/video_games/3dac1a-respawn-and-rejoin-journey/videos/b6d97dc9886c676895eb9af4.webm"
+    }
+  ]
+}

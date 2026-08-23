@@ -1,0 +1,192 @@
+engine_launcher_ref: main
+name: inkscape-vector-construction-rubric
+domain: inkscape-vector-construction-rubric
+
+runner:
+  pw_harness_ref: feat/multistep-sandbox-reactivation
+
+environment:
+  type: docker
+
+ideation:
+  source: idea_file
+  idea_file: ideas.yaml
+
+build:
+  agent: codex
+  model: gpt-5.6-sol
+  reasoning_effort: xhigh
+  fast_mode: true
+  pattern: from_scratch
+  retry_budget: 2
+
+preflight:
+  word_limit: 1000
+
+oracle:
+  expected_score: 1.0
+  nop_expected: 0.0
+
+difficulty:
+  solver_lane:
+    - agent: codex
+      model: gpt-5.5
+      trials: 5
+      reasoning_effort: xhigh
+  aggregation: band
+  target_band: [0.0, 0.49]
+  max_number_of_zeros: 3
+  solver_timeout_sec: 3600.0
+
+deploy:
+  target_repo: Parsewave-internal/vishvkrit
+  clone_from: main
+  pr_base: accepted
+  subdir: tasks
+  branch_pattern: inkscape-vector-construction-rubric-task-{id}
+  ci_trigger: /bot3 vishvkrit-format-check --check-traces
+
+traces:
+  s3_bucket: vishvkrit
+  s3_prefix: job-artifacts/inkscape-vector-construction-rubric
+  write_toml: false
+
+pipeline:
+  - step: ideation.idea_file_pick
+    params: {file: ideas.yaml, strategy: sequential}
+
+  - retry_block:
+      max_retries: 2
+      fail_fast_on: []
+      steps:
+        - step: setup.instantiate_template
+          params: {template: example-task}
+        - step: build.codex
+          params:
+            instructions_file: instructions.txt
+            model: gpt-5.6-sol
+            reasoning_effort: xhigh
+            fast_mode: true
+            timeout_sec: 14400
+        - step: vishvkrit.sync_task_identity
+        - step: vishvkrit.cleanup_task
+        - step: preflight.required_files
+          params:
+            files:
+              - task.toml
+              - instruction.md
+              - environment/docker-compose.yaml
+              - environment/main.Dockerfile
+              - environment/computer-mcp.Dockerfile
+              - environment/computer-mcp/server.py
+              - environment/computer-mcp/image-setup.sh
+              - environment/SOURCES.md
+              - environment/resources/data/input.png
+              - solution/solve.sh
+              - solution/output.svg
+              - tests/test.sh
+              - tests/reference/input.png
+              - tests/harness/grade.py
+              - tests/harness/artifact_judge.py
+              - tests/harness/openrouter_client.py
+              - tests/validators/validate.py
+              - tests/verifier_config.json
+              - tests/rubrics.json
+              - rubrics/rubrics.json
+        - step: preflight.word_limit
+          params: {file: instruction.md, limit: 1000}
+        - step: inkscape_vector_construction.validate_vector_task_scope
+        - step: vishvkrit.validate_rubrics
+          params:
+            min_items: 15
+            max_items_per_group: 5
+            deterministic_weight: 0.5
+            vlm_weight: 0.5
+            rubric_specificity:
+              min_terms: 12
+              min_anchors_per_item: 1
+              min_distinct_anchors_per_group: 4
+              min_distinct_anchors_used: 12
+            required_verifier_env:
+              - OPENROUTER_API_KEY
+              - LLM_JUDGE_API_KEY
+            required_artifact:
+              source: /workspace/output.svg
+              destination: output/output.svg
+            require_internet: true
+        - step: format.check
+
+  - step: postbuild.unicode_normalize
+    params: {files: [instruction.md, task.toml]}
+  - step: postbuild.name_task_kebab
+    blocking: true
+    params:
+      agent: codex
+      model: gpt-5.5
+      timeout_sec: 120
+      retries: 2
+      max_len: 100
+  - step: vishvkrit.sync_task_identity
+  - step: vishvkrit.cleanup_task
+  - step: postbuild.cleanup
+    params:
+      patterns:
+        - output
+        - ".build"
+        - ".build_tmp"
+        - ".builder"
+        - ".codex"
+        - ".codex-logs"
+        - "GUIDE.md"
+        - __pycache__
+        - "*.pyc"
+        - "*.pyo"
+        - ".DS_Store"
+        - ".pytest_cache"
+
+  - retry_block:
+      max_retries: 2
+      fail_fast_on: []
+      steps:
+        - step: format.repair
+          params:
+            instructions_file: fix_format.txt
+            timeout_sec: 1200
+        - step: vishvkrit.cleanup_task
+        - step: vishvkrit.sync_task_identity
+        - step: inkscape_vector_construction.validate_vector_task_scope
+        - step: vishvkrit.validate_rubrics
+          params:
+            min_items: 15
+            max_items_per_group: 5
+            deterministic_weight: 0.5
+            vlm_weight: 0.5
+            rubric_specificity:
+              min_terms: 12
+              min_anchors_per_item: 1
+              min_distinct_anchors_per_group: 4
+              min_distinct_anchors_used: 12
+            required_verifier_env:
+              - OPENROUTER_API_KEY
+              - LLM_JUDGE_API_KEY
+            required_artifact:
+              source: /workspace/output.svg
+              destination: output/output.svg
+            require_internet: true
+        - step: format.check
+
+  - step: oracle.score_golden
+  - step: oracle.score_nop
+  - step: difficulty.solver_lane
+  - step: inkscape_vector_construction.write_traces
+  - step: format.check
+
+  - step: inkscape_vector_construction.validate_trial_variance
+    params: {minimum_ratio: 1.15}
+
+  - step: deploy.gh_push
+  - step: deploy.open_pr
+    params: {title_prefix: "[inkscape-vector-construction-rubric]"}
+  - step: vishvkrit.validation_comment
+    params: {source_pipeline: inkscape-vector-construction-rubric}
+  - step: deploy.post_bot_check

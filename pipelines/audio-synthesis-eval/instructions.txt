@@ -1,0 +1,153 @@
+Build one sample-based music-production task in place at:
+
+{TASK_PATH}
+
+Builder repair feedback:
+{FEEDBACK}
+
+If feedback appears above then this is a repair pass. Fix every listed
+validation failure with the smallest possible change. Recheck all three
+builder-editable files and preserve every fixed contract below.
+
+Read `{TASK_PATH}/.build/context.json`. It contains only approved candidate
+metadata, information about the solver-visible source pack, and the validated
+root `rubric_metadata.json` supplied with the candidate. The candidate has
+already passed provenance, conversion, determinism, parity, and human review
+outside this builder. Treat the rubric metadata as builder-only input: do not
+copy it, quote it wholesale, or add it to the delivered task or solver
+environment.
+
+You may edit only:
+
+- `instruction.md`
+- `task.toml`
+- `rubrics/rubrics.json`
+
+Do not edit, replace, rename, or delete any other file. In particular, do not
+change the Dockerfile, schema, source audio, offline solution renderer, hidden
+reference, verifier, test wrapper, or `tests/rubrics.json`. The trusted pipeline
+validates your canonical `rubrics/rubrics.json` and creates the test mirror.
+Do not download or substitute media. Do not inspect parent directories or
+search for hidden candidate materials.
+
+There may be no unnecessary folders or files in the task directory. e.g pycache or any other
+artifact that is not shown to be important as per the example task
+
+Write a concise solver-facing `instruction.md` that:
+
+- identifies `/app/data/source_pack/` as the only musical source material;
+- asks for a broad and musically meaningful selection of the supplied audio files;
+- asks the solver to avoid relying on only a few clips or a narrow instrumental palette;
+- asks for a polished, deliberate arrangement rather than a rough stack;
+- requires `/app/output/final_mix.wav` and `/app/output/usage.json`;
+- requires `usage.json` to follow `/app/schema.json`, list every exact filename, and use empty intervals only for sources that do not fit the arrangement;
+- states the minimum and maximum duration from
+  `rubric_metadata.output_duration`;
+- has less than or equal to 150 words.
+- uses natural professional English with short sentences. Avoid long
+  comma-separated inventories. Use commas when normal grammar improves clarity.
+  Do not remove commas by chaining nouns with repeated `and` or `or`.
+- does not reveal the original EarSketch script, human arrangement, hidden
+  render, offline renderer, arrangement IR, audit reports, or scoring details.
+
+Edit every inherited rubric predicate one by one using `rubric_metadata`; do
+not generate a different rubric set. Preserve the judging purpose, strictness,
+and binary pass/fail reasoning of each inherited item. Change only the
+song-specific facts inside its predicate and group guidance: genre or style,
+named sounds and instrument roles, vocal applicability or featured element,
+source counts, BPM or meter, key or mode, structural sections, repetition
+intent, required edits or transformations, effects, mix hierarchy, transition
+intent, and other candidate-specific numbers. Leave universal wording as close
+to the inherited predicate as possible when metadata does not require a change.
+Do not merge, split, broaden, narrow, replace, add, or remove criteria.
+
+Treat metadata as adaptation context rather than a solver contract. A
+song-specific claim may appear in a rubric only when `instruction.md` states it
+or the solver can determine it directly from the supplied files and audio.
+Native source BPM and key describe the input and never prescribe the finished
+mix's exact BPM or key. Source names and audible roles do not prescribe a
+golden section order, reprise, outro instrument, or placement. Require any such
+output target only when it is a genuine solver-facing creative requirement
+already stated in `instruction.md`; never copy it from the hidden reference.
+Never expose hidden reference implementation statistics as requirements. This
+includes exact section totals, fit-media or placement counts, beat-call counts,
+automation or effect-call counts, and operation totals. Prefer the audible
+outcome such as purposeful structure, seamless edits, or effective processing.
+Do not add an oracle-specific count to `instruction.md` merely to justify it in
+a rubric.
+
+Write every group guidance and predicate in natural professional English. Lead
+with the quality being judged. Replace exhaustive inventories with a concise
+category. Keep useful metadata detail in a short parenthetical with two or
+three examples such as `(such as EQ and compression)`. Use examples from the
+candidate metadata. Avoid vague `etc.` when it would blur the pass/fail
+boundary. Use no more than two commas in one guidance or predicate. Do not
+create robotic lists by repeatedly joining terms with `and` or `or`.
+
+For example, replace `hip-hop` only with the declared genre/style; replace
+`drums`, `vocals`, or their alignment roles only with the declared rhythmic and
+featured roles; replace example BPM, key, section, effect, transformation,
+source-count, and duration claims only with their metadata values. For an
+instrumental song, retarget the existing featured-vocal and vocal-alignment
+reasoning to the declared featured instrument and required alignment roles
+instead of inventing a new criterion or dropping its points.
+
+The rubric contract is fixed at 18 binary items and 70 total points. Preserve
+the three group names, item order, item IDs, and weights. The 49-point
+mix/editing/source-fidelity side is:
+
+- `source_breadth_and_arrangement_richness`: 5
+- `unintended_overlaps_absent`: 5
+- `intentional_audio_character_respected`: 2
+- `loudness_balance_coherent`: 5
+- `featured_element_presented_correctly`: 5
+- `mix_priorities_followed`: 5
+- `section_transitions_match_intent`: 5
+- `tempo_and_pacing_edits_natural`: 1
+- `pitch_and_key_edits_natural`: 5
+- `chops_and_loops_match_intent`: 5
+- `effects_processing_matches_intent`: 5
+- `transformations_preserve_audio_quality`: 1
+
+The 21-point style/composition side is:
+
+- `target_genre_style_clear`: 2
+- `rhythmic_foundation_stable`: 5
+- `required_roles_rhythmically_aligned`: 5
+- `tonality_and_harmony_match_intent`: 5
+- `song_structure_matches_intent`: 3
+- `repetition_and_variation_match_intent`: 1
+
+Use song-specific areas supplied in the metadata only when their corresponding
+inherited predicate calls for them and they pass the solver-visible fairness
+rule above. These areas include genre and traits, exact source inventory,
+featured element, vocal applicability, rhythmic foundation, tempo and meter,
+alignment roles and exceptions, tonality, structure, repetition intent, time
+stretching, pitch adaptation, chopping and looping, effects, intentional audio
+character, mix hierarchy, transitions, and duration. Every predicate must
+remain one concrete yes/no question under 400 characters.
+
+When `vocal_expectations.disable_vocal_specific_rubrics` is true, remove all
+vocal assumptions. Retarget featured-element, mix-priority, and rhythmic-
+alignment criteria to the declared lead instrument or other featured element;
+do not discard their points. Do not assume hip-hop, drums, a conventional song
+form, a fixed BPM, a fixed key, or the example task's duration. Do not change
+weights based on the song.
+
+Update only the task-specific prose and source metadata in `task.toml`. Keep
+the supplied schema, resource limits, verifier settings, environment settings,
+artifact paths, and grading contract unchanged. Set `[task].name` to
+`harbor/{TASK_ID}`. Remove the example `[traces]` table; the trusted pipeline
+writes current trace links after Harbor runs.
+
+Use the project fields, source count, and candidate ID exactly as provided in
+`.build/context.json`. For an `asset-workspace:` revision describe the source
+as an assets-collection-validated offline EarSketch bundle. Do not claim a
+specific public share revision. Set `[[sources]].source_revision` exactly to
+`candidate:{candidate_id}` using the candidate ID from the context. Do not put
+any project revision in `source_revision`; include it in `source_provenance`
+instead. Before finishing, confirm that only
+`instruction.md`, `task.toml`,
+and `rubrics/rubrics.json` changed. Confirm that the rubric has exactly 18
+unique items totaling 70 points, with 49 points assigned to
+mix/editing/source fidelity and 21 points assigned to style/composition.

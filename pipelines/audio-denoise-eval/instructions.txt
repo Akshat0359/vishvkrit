@@ -1,0 +1,85 @@
+Build one speech denoising task in place at:
+
+{TASK_PATH}
+
+Builder repair feedback:
+{FEEDBACK}
+
+If feedback appears above then this is a repair pass. Fix every listed
+validation failure with the smallest possible change. Recheck all three
+builder-editable files and preserve every fixed contract below.
+
+Read `{TASK_PATH}/.build/context.json`. It contains the candidate metadata:
+duration in seconds, the speaker ID, and the pipeline name. The candidate has
+already passed provenance and human review outside this builder. Treat the
+metadata as builder-only input: do not copy internal field names or engineering
+values into solver-facing prose.
+
+The pipeline has already placed the paired audio into the task:
+- `environment/resources/noisy_speech.wav` — staged here by the pipeline; the
+  Dockerfile copies it to `/app/data/noisy_speech.wav` inside the solver container.
+- `solution/reference_clean.wav` and `tests/reference.wav` — the clean reference,
+  hidden from the solver and used only by the judge and oracle.
+
+The solver sees only `/app/data/noisy_speech.wav`. Do not describe where the
+reference is stored or hint at its existence in solver-facing text.
+
+You may edit only:
+
+- `instruction.md`
+- `task.toml`
+- `rubrics/rubrics.json`
+
+Do not edit, replace, rename, or delete any other file. In particular, do not
+change the Dockerfile, the noisy audio file, the oracle solver, the hidden
+reference, the verifier, or the test wrapper. The trusted pipeline validates
+your `rubrics/rubrics.json` and creates the `tests/rubrics.json` mirror.
+Do not download or substitute media. Do not inspect parent directories.
+
+There may be no unnecessary folders or files in the task directory.
+
+Write a concise solver-facing `instruction.md` that:
+
+- identifies `/app/data/noisy_speech.wav` as the recording to process;
+- describes the recording in plain terms: approximately how long it is and
+  that it was captured in a noisy environment with background babble;
+- asks the solver to produce a clean version with background noise removed;
+- requires the output at `/app/output/denoised.wav` in WAV format at the
+  same sample rate as the input;
+- states that the output must match the input duration;
+- has at most 100 words;
+- uses natural professional English with short sentences.
+
+Do not reveal the clean reference, the oracle approach, scoring criteria,
+or any internal candidate metadata values.
+
+Keep `rubrics/rubrics.json` exactly as it is. Do not add, remove, or reorder
+any rubric item or change any weight. The rubric contract is fixed across all
+denoising tasks and must not be adapted to candidate-specific facts.
+
+Update only the task-specific prose and source metadata in `task.toml`. Keep
+the schema version, group, artifacts, verifier settings, environment settings,
+and grading contract unchanged. Set `[task].name` to `harbor/{TASK_ID}`.
+Set `[task].description` to a one-sentence description of the recording that
+matches what `instruction.md` tells the solver. Update `[[sources]]` with the
+candidate provenance from `.build/context.json`. Remove the example `[traces]`
+table if present. Before finishing, confirm that only `instruction.md`,
+`task.toml`, and `rubrics/rubrics.json` changed.
+
+## For schema_version=2 candidates (multi-segment)
+
+The `.build/context.json` will have schema_version=2, segment_count=3, total_duration_seconds.
+The pipeline has staged three noisy segment files:
+- `environment/resources/audio_a.wav` → `/app/data/audio_a.wav` (solver-visible, shuffled position 1)
+- `environment/resources/audio_b.wav` → `/app/data/audio_b.wav` (solver-visible, shuffled position 2)
+- `environment/resources/audio_c.wav` → `/app/data/audio_c.wav` (solver-visible, shuffled position 3)
+The segments are in shuffled order — the solver must determine the correct sequential order.
+The joined clean reference is at `/solution/reference_clean.wav` (hidden from solver).
+
+Write `instruction.md` with:
+- Identifies the three input paths audio_a/b/c
+- States each is ~13 seconds, noisy, in shuffled order from a single speaker
+- Requires solver to denoise and reorder into coherent speech
+- Output: `/app/output/denoised.wav` as WAV at input sample rate matching combined duration
+- At most 120 words
+

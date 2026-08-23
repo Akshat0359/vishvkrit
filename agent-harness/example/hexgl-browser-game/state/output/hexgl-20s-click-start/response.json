@@ -1,0 +1,151 @@
+{
+  "action": "step",
+  "ok": true,
+  "step": 1,
+  "action_name": "hexgl-20s-click-start",
+  "name": "step-001",
+  "duration": 1500,
+  "startState": {
+    "generic": {
+      "url": "http://127.0.0.1:8765/index.html",
+      "title": "HexGL by BKcore",
+      "viewport": {
+        "width": 1024,
+        "height": 620,
+        "devicePixelRatio": 1
+      },
+      "activeElement": {
+        "tagName": "BODY",
+        "id": null,
+        "className": ""
+      },
+      "canvases": [],
+      "timestamp": "2026-06-29T06:27:19.635Z"
+    },
+    "custom": {
+      "visibleStep": "step-1",
+      "canvases": 0,
+      "bodyText": "START\nCONTROLS: KEYBOARD\nQUALITY: VERY HIGH\nHUD: ON\nCREDITS"
+    }
+  },
+  "endState": {
+    "generic": {
+      "url": "http://127.0.0.1:8765/index.html",
+      "title": "HexGL by BKcore",
+      "viewport": {
+        "width": 1024,
+        "height": 620,
+        "devicePixelRatio": 1
+      },
+      "activeElement": {
+        "tagName": "BODY",
+        "id": null,
+        "className": ""
+      },
+      "canvases": [],
+      "timestamp": "2026-06-29T06:27:21.151Z"
+    },
+    "custom": {
+      "visibleStep": "step-2",
+      "canvases": 0,
+      "bodyText": "Click/Touch to continue."
+    }
+  },
+  "captures": [
+    {
+      "at": 0,
+      "path": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-start/001-hexgl-20s-click-start-00000ms.png",
+      "state": {
+        "generic": {
+          "url": "http://127.0.0.1:8765/index.html",
+          "title": "HexGL by BKcore",
+          "viewport": {
+            "width": 1024,
+            "height": 620,
+            "devicePixelRatio": 1
+          },
+          "activeElement": {
+            "tagName": "BODY",
+            "id": null,
+            "className": ""
+          },
+          "canvases": [],
+          "timestamp": "2026-06-29T06:27:19.712Z"
+        },
+        "custom": {
+          "visibleStep": "step-1",
+          "canvases": 0,
+          "bodyText": "START\nCONTROLS: KEYBOARD\nQUALITY: VERY HIGH\nHUD: ON\nCREDITS"
+        }
+      }
+    },
+    {
+      "at": 700,
+      "path": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-start/001-hexgl-20s-click-start-00700ms.png",
+      "state": {
+        "generic": {
+          "url": "http://127.0.0.1:8765/index.html",
+          "title": "HexGL by BKcore",
+          "viewport": {
+            "width": 1024,
+            "height": 620,
+            "devicePixelRatio": 1
+          },
+          "activeElement": {
+            "tagName": "BODY",
+            "id": null,
+            "className": ""
+          },
+          "canvases": [],
+          "timestamp": "2026-06-29T06:27:20.361Z"
+        },
+        "custom": {
+          "visibleStep": "step-2",
+          "canvases": 0,
+          "bodyText": "Click/Touch to continue."
+        }
+      }
+    },
+    {
+      "at": 1500,
+      "path": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-start/001-hexgl-20s-click-start-01500ms.png",
+      "state": {
+        "generic": {
+          "url": "http://127.0.0.1:8765/index.html",
+          "title": "HexGL by BKcore",
+          "viewport": {
+            "width": 1024,
+            "height": 620,
+            "devicePixelRatio": 1
+          },
+          "activeElement": {
+            "tagName": "BODY",
+            "id": null,
+            "className": ""
+          },
+          "canvases": [],
+          "timestamp": "2026-06-29T06:27:21.150Z"
+        },
+        "custom": {
+          "visibleStep": "step-2",
+          "canvases": 0,
+          "bodyText": "Click/Touch to continue."
+        }
+      }
+    }
+  ],
+  "commands": [],
+  "clicks": [
+    {
+      "at": 100,
+      "x": 512,
+      "y": 353,
+      "button": "left",
+      "clickCount": 1
+    }
+  ],
+  "resultPath": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-start/001-hexgl-20s-click-start.json",
+  "sessionDir": "/Users/dhamma/code/test2/recordings/action-harness-run-2026-06-29T06-27-09-121Z",
+  "outputDir": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-start",
+  "responsePath": "/Users/dhamma/code/test2/state/output/hexgl-20s-click-start/response.json"
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "group": "mix_integrity_and_source_coverage",
+    "guidance": "Evaluate breadth of source use and the declared vocal-forward R&B mix intent. Prioritize audible source fidelity and clear foreground/background hierarchy. Also prioritize intentional character and clean section handoffs.",
+    "items": [
+      {
+        "name": "source_breadth_and_arrangement_richness",
+        "predicate": "Does the final mix draw broadly and meaningfully from the supplied source pack to create a rich and varied arrangement with distinct musical roles rather than relying on only a few clips or a narrow instrumental palette?",
+        "weight": 5
+      },
+      {
+        "name": "unintended_overlaps_absent",
+        "predicate": "Is the mix free of unintended layer collisions that cause audible masking or rhythmic conflict?",
+        "weight": 5
+      },
+      {
+        "name": "intentional_audio_character_respected",
+        "predicate": "Does the mix preserve its intended character (such as cassette texture and distorted percussion) alongside transition impacts and vocal call-and-response without unrelated overload artifacts?",
+        "weight": 2
+      },
+      {
+        "name": "loudness_balance_coherent",
+        "predicate": "Are all musical elements balanced without distracting level jumps or persistently buried parts?",
+        "weight": 5
+      },
+      {
+        "name": "featured_element_presented_correctly",
+        "predicate": "Are the lead rap and sung vocals clear and foregrounded without competing layers masking them?",
+        "weight": 5
+      },
+      {
+        "name": "mix_priorities_followed",
+        "predicate": "Does the mix keep featured vocals in front while drums and keys provide support without competing?",
+        "weight": 5
+      },
+      {
+        "name": "section_transitions_match_intent",
+        "predicate": "Do the chosen transition edits (such as impact cuts and short fades) create clear section handoffs without clipping featured words?",
+        "weight": 5
+      }
+    ]
+  },
+  {
+    "group": "genre_and_composition_quality",
+    "guidance": "Judge the complete composition as an upbeat vocal-forward R&B track with hip-hop and sample-based anthem traits. Require a steady 112 BPM pulse with deliberate sectional development.",
+    "items": [
+      {
+        "name": "target_genre_style_clear",
+        "predicate": "Does the track clearly sound like R&B with hip-hop energy and a sample-based anthem feel supported by layered percussion and call-and-response?",
+        "weight": 2
+      },
+      {
+        "name": "rhythmic_foundation_stable",
+        "predicate": "Do the drums and percussion maintain a convincing 112 BPM R&B and hip-hop pocket without drift or competing beat layers?",
+        "weight": 5
+      },
+      {
+        "name": "required_roles_rhythmically_aligned",
+        "predicate": "Do lead vocals and spoken phrases align with the kick-and-clap pulse and recurring percussion while preserving rap syncopation and pickup vocals?",
+        "weight": 5
+      },
+      {
+        "name": "tonality_and_harmony_match_intent",
+        "predicate": "Do pitched and melodic layers remain cohesive around the C-minor-centered intent while allowing the declared D-sharp-minor and B-flat-minor source coloration?",
+        "weight": 5
+      },
+      {
+        "name": "song_structure_matches_intent",
+        "predicate": "Does the arrangement move purposefully from its opening through verses and transitions into the chorus return before a vocal transition and resolved outro?",
+        "weight": 3
+      },
+      {
+        "name": "repetition_and_variation_match_intent",
+        "predicate": "Does the arrangement balance recurring chorus and percussion loops with backing-vocal hooks while still creating intentional section-level variation?",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "group": "track_editing_and_transformation_quality",
+    "guidance": "Listen for the quality of edits applied to individual sources. Penalize audible processing defects. Do not penalize a valid transformation only because it differs from the hidden human arrangement.",
+    "items": [
+      {
+        "name": "tempo_and_pacing_edits_natural",
+        "predicate": "Do adaptations from varied source BPMs into the 112 BPM arrangement preserve natural timing without rushing or dragging and without stretch artifacts?",
+        "weight": 1
+      },
+      {
+        "name": "pitch_and_key_edits_natural",
+        "predicate": "Do pitched sources remain cohesive around the C-minor intent while accommodating D-sharp-minor and B-flat-minor coloration without tuning errors or unnatural treatment?",
+        "weight": 5
+      },
+      {
+        "name": "chops_and_loops_match_intent",
+        "predicate": "Are all loop and chop edits seamless with clean word endings and no clicks or awkward tails?",
+        "weight": 5
+      },
+      {
+        "name": "effects_processing_matches_intent",
+        "predicate": "Do the chosen processing and spatial effects (such as EQ and compression) strengthen the R&B arrangement and mix hierarchy without sounding arbitrary?",
+        "weight": 5
+      },
+      {
+        "name": "transformations_preserve_audio_quality",
+        "predicate": "Does every transformed source remain clean and free from warble, phasing, transient smearing or aliasing?",
+        "weight": 1
+      }
+    ]
+  }
+]

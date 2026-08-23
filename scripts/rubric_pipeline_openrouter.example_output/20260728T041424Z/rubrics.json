@@ -1,0 +1,242 @@
+[
+  {
+    "group": "generated_rubric",
+    "items": [
+      {
+        "name": "n01",
+        "predicate": "Does the gameplay screen feature a prominent 'Chat' button or input area even though the game is a single-player adventure?",
+        "weight": -20
+      },
+      {
+        "name": "n03",
+        "predicate": "Do water bodies have perfectly straight, blocky edges with no decorative transitions or shorelines?",
+        "weight": -1
+      },
+      {
+        "name": "n04",
+        "predicate": "Is there a 'That way is blocked.' message that pops up in a plain black banner at the top of the screen when walking into obstacles?",
+        "weight": -1
+      },
+      {
+        "name": "n06",
+        "predicate": "Does the game lack any diagonal movement, forcing the player to move strictly in a 4-directional grid?",
+        "weight": -7
+      },
+      {
+        "name": "p01",
+        "predicate": "Is there a retro-style pixel art main menu with a wood-panel background?",
+        "weight": 3
+      },
+      {
+        "name": "p02",
+        "predicate": "Does the game allow the player to type in a custom character name before starting?",
+        "weight": 3
+      },
+      {
+        "name": "p03",
+        "predicate": "Is a \"Connecting to server...\" screen shown with a progress bar and loading text?",
+        "weight": 5
+      },
+      {
+        "name": "p05",
+        "predicate": "Does the player character feature a walk animation when moving around the map?",
+        "weight": 3
+      },
+      {
+        "name": "p06",
+        "predicate": "Are there other non-player characters or mobs like rats visible in the environment?",
+        "weight": 1
+      },
+      {
+        "name": "p07",
+        "predicate": "Is there a visual change when the player attacks a rat (e.g., sword swing animation)?",
+        "weight": 5
+      },
+      {
+        "name": "p09",
+        "predicate": "Is there audio feedback (like a slashing sound) when attacking an enemy?",
+        "weight": 3
+      },
+      {
+        "name": "p10",
+        "predicate": "Does a chat bubble appear over the player when they send a message?",
+        "weight": 1
+      },
+      {
+        "name": "p11",
+        "predicate": "Is there a chat log/input bar at the bottom of the screen?",
+        "weight": 1
+      },
+      {
+        "name": "p12",
+        "predicate": "Is there a health bar UI element in the bottom-left corner?",
+        "weight": 5
+      },
+      {
+        "name": "p13",
+        "predicate": "Is there an inventory/equipment UI area showing equipped items like a sword?",
+        "weight": 1
+      },
+      {
+        "name": "p14",
+        "predicate": "Does killing an enemy drop loot, such as a sword or a potion?",
+        "weight": 5
+      },
+      {
+        "name": "p15",
+        "predicate": "Is there a pop-up alert/achievement notification when picking up a new weapon (e.g., \"A True Warrior\")?",
+        "weight": 3
+      },
+      {
+        "name": "p16",
+        "predicate": "Does the player's weapon sprite update visually when they equip a new weapon (e.g., steel sword)?",
+        "weight": 3
+      },
+      {
+        "name": "p17",
+        "predicate": "Is there a smooth transition or camera scroll when moving from one screen area to another?",
+        "weight": 3
+      },
+      {
+        "name": "p18",
+        "predicate": "Are there environmental decorations like a well, trees, and houses to make the village look alive?",
+        "weight": 3
+      },
+      {
+        "name": "p19",
+        "predicate": "Does drinking a health potion show a sound effect and a text notification (\"You drink a health potion\")?",
+        "weight": 5
+      },
+      {
+        "name": "p20",
+        "predicate": "Is there a player count indicator in the bottom-right corner of the UI?",
+        "weight": 3
+      },
+      {
+        "name": "p21",
+        "predicate": "Are there social media sharing buttons (Facebook, Twitter) visible on the main menu and game screen?",
+        "weight": 5
+      },
+      {
+        "name": "p22",
+        "predicate": "Is the environment rendered with clear pathways (dirt roads vs. green grass)?",
+        "weight": 1
+      },
+      {
+        "name": "p24",
+        "predicate": "Are there treasure chests placed in the village?",
+        "weight": 3
+      },
+      {
+        "name": "p25",
+        "predicate": "Is there a clear mouse cursor sprite that changes or guides the player's clicks?",
+        "weight": 1
+      },
+      {
+        "name": "p26",
+        "predicate": "Does the game display a status message at the bottom-left like \"Welcome to BrowserQuest!\" when starting?",
+        "weight": 5
+      },
+      {
+        "name": "p27",
+        "predicate": "Are the houses designed with distinct pixel art details, such as tiled roofs and open doorways?",
+        "weight": 5
+      },
+      {
+        "name": "p28",
+        "predicate": "Does the player character change direction (facing up, down, left, right) depending on movement?",
+        "weight": 3
+      },
+      {
+        "name": "p29",
+        "predicate": "Is there a volume control or mute button in the bottom-right UI?",
+        "weight": 1
+      },
+      {
+        "name": "p30",
+        "predicate": "Does the game display floating damage numbers indicating the exact damage dealt (e.g., \"-6\")?",
+        "weight": 5
+      },
+      {
+        "name": "p31",
+        "predicate": "Is there a level boundary or water body (pond/lake) to define map edges?",
+        "weight": 1
+      },
+      {
+        "name": "p32",
+        "predicate": "Does the game load quickly from the character creation screen to the main world?",
+        "weight": 1
+      },
+      {
+        "name": "p33",
+        "predicate": "Are the fonts used in the UI clean, readable, and consistent with the pixel art aesthetic?",
+        "weight": 1
+      },
+      {
+        "name": "p35",
+        "predicate": "Does the character's movement feel responsive to mouse clicks?",
+        "weight": 1
+      },
+      {
+        "name": "p37",
+        "predicate": "Does the game run at a smooth frame rate without noticeable stuttering?",
+        "weight": 1
+      },
+      {
+        "name": "p39",
+        "predicate": "Does the player chat feature support typing arbitrary messages (e.g., \"Hello\")?",
+        "weight": 1
+      },
+      {
+        "name": "p40",
+        "predicate": "Is the player's name displayed directly above their character?",
+        "weight": 5
+      },
+      {
+        "name": "p43",
+        "predicate": "Are there decorative rocks and vegetation scattered across the grass to enhance the map's visual variety?",
+        "weight": 1
+      },
+      {
+        "name": "p44",
+        "predicate": "Does the UI frame the gameplay area neatly with a dark border containing controls and metadata?",
+        "weight": 1
+      },
+      {
+        "name": "p45",
+        "predicate": "Is there an option to close the tutorial/help screen by clicking anywhere?",
+        "weight": 5
+      },
+      {
+        "name": "p46",
+        "predicate": "Does the character creation screen feature a mini pixel art preview of the character directly above the name input field?",
+        "weight": 5
+      },
+      {
+        "name": "p47",
+        "predicate": "Does the loading screen feature a small animated creature crawling along the progress bar?",
+        "weight": 5
+      },
+      {
+        "name": "p48",
+        "predicate": "Does the 'How to play' tutorial overlay include a mouse illustration to visually explain the mouse controls?",
+        "weight": 5
+      },
+      {
+        "name": "p49",
+        "predicate": "Is there a settings button represented by a gear icon in the bottom-right corner of the UI?",
+        "weight": 5
+      },
+      {
+        "name": "p50",
+        "predicate": "Does the character creation scroll menu feature a red ribbon bookmark with an 'i' (information) icon in its top-right corner?",
+        "weight": 5
+      },
+      {
+        "name": "p51",
+        "predicate": "Does the game display a text notification at the bottom left of the screen when the player defeats an enemy (e.g., 'You killed a rat')?",
+        "weight": 5
+      }
+    ]
+  }
+]

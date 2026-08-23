@@ -1,0 +1,136 @@
+engine_launcher_ref: 96b2edca619511d44d75306d3119a556e0a9ad0f
+name: denoise-pipeline
+domain: speech-denoising
+
+runner:
+  pw_harness_path: /home/ubuntu/pw-harness
+  pw_harness_repo: https://github.com/Parsewave-internal/pw-harness.git
+  pw_harness_ref: 4779ae93ed0fe1a7a82abb39c40726bca9c61701
+
+environment:
+  type: docker
+
+ideation:
+  type: custom
+
+build:
+  agent: codex
+  model: gpt-5.5
+  pattern: mutate
+  retry_budget: 1
+  reasoning_effort: xhigh
+
+preflight:
+  word_limit: 150
+
+oracle:
+  expected_score: 0.90
+  nop_expected: 0.0
+
+difficulty:
+  solver_lane:
+    - agent: codex
+      model: gpt-5.6-sol
+      trials: 4
+      reasoning_effort: xhigh
+  aggregation: avg
+  threshold: 0.50
+  solver_timeout_sec: 3600
+
+deploy:
+  target_repo: Parsewave-internal/vishvkrit
+  clone_from: main
+  pr_base: accepted
+  subdir: tasks
+  branch_pattern: "task/{id}"
+  ci_trigger: /bot3 vishvkrit-format-check --check-traces
+
+traces:
+  s3_bucket: vishvkrit
+  s3_prefix: job-artifacts/labelled-audio-tasks
+  write_toml: true
+
+pipeline:
+  - step: denoise.librarian_managed_pipeline
+    params:
+      base_url: https://alexandria.parsewave.ai
+      collection: speech-denoising-stems
+      timeout_sec: 30
+      builder_repair_attempts: 4
+      steps:
+        - step: denoise.deployment_preflight
+
+        - step: setup.instantiate_template
+          params: {template: speech-denoising-example-task}
+
+        - step: denoise.stage_candidate
+          params:
+            max_objects: 10000
+            max_total_bytes: 34359738368
+            min_free_reserve_bytes: 2147483648
+
+        - step: edit.codex
+          params:
+            instructions_file: instructions.txt
+            reasoning_effort: xhigh
+            timeout_sec: 7200
+
+        - step: denoise.freeze_task
+
+        - step: preflight.required_files
+          params:
+            files:
+              - instruction.md
+              - task.toml
+              - library-stamp.txt
+              - environment/Dockerfile
+              - environment/resources/noisy_speech.wav
+              - solution/solve.sh
+              - solution/reference_clean.wav
+              - tests/reference.wav
+              - tests/test.sh
+              - tests/test_outputs.py
+              - rubrics/rubrics.json
+              - tests/rubrics.json
+
+        - step: preflight.word_limit
+          params: {file: instruction.md, limit: 150}
+
+        - step: denoise.install_judge_guardrail
+
+        - step: denoise.run_oracle
+          params: {trials: 2, infrastructure_retries: 2}
+
+        - step: denoise.run_nop
+          params: {trials: 1, infrastructure_retries: 2}
+
+        - step: denoise.run_solver
+          params: {infrastructure_retries: 2}
+
+        - step: denoise.validate_scores
+          params:
+            minimum_oracle: 0.90
+            expected_nop: 0.0
+            maximum_solver: 0.50
+            minimum_valid_solver_trials: 3
+
+        - step: denoise.restore_publishable_verifier
+
+        - step: denoise.finalize_traces
+          params:
+            expected_oracle: 2
+            expected_nop: 1
+            minimum_solver: 3
+            maximum_solver: 4
+
+        - step: deploy.gh_push
+
+        - step: deploy.open_pr
+          params: {title_prefix: "[audio]"}
+
+        - step: denoise.results_comment
+
+        - step: deploy.post_bot_check
+
+        - step: deploy.post_bot_check
+          params: {comment: "/bot3 vishvkrit-review --pre-rollout"}

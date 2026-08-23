@@ -1,0 +1,50 @@
+schema_version = "1.2"
+group = "audio-editing"
+client_category = 8
+artifacts = ["/app/output"]
+
+[task]
+name = "harbor/speech-denoising"
+description = "Recover a clean voice signal from a 22-second single-speaker recording contaminated with babble and ambient noise."
+keywords = ["speech-enhancement", "noise-reduction", "audio-processing", "signal-processing", "denoising"]
+
+[[sources]]
+source_name = "Synthetic speech in cafe babble"
+source_url = ""
+source_type = "synthetic-audio"
+source_license = "CC0"
+source_revision = "candidate:speech-denoising-v1"
+source_provenance = "22-second voiced speech signal mixed with 20-talker babble and ambient noise at 5 dB SNR. Synthesized from formant-based speech model and random-phase background talkers."
+derived_files = []
+notes = "The solver receives only the noisy mixture. The clean reference is hidden."
+
+[metadata]
+difficulty = "hard"
+category = "audio-&-video-technicians"
+subcategory = "speech-enhancement"
+modalities = ["text", "audio"]
+action_kinds = ["terminal"]
+coding_actions = true
+grading = "hybrid-deterministic-audio-rubric-judge"
+
+[verifier]
+timeout_sec = 1800.0
+
+[verifier.env]
+OPENROUTER_API_KEY = "${OPENROUTER_API_KEY}"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 2400.0
+cpus = 8
+memory_mb = 16384
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+workdir = "/app"
+mcp_servers = []
+
+[environment.env]
+[solution.env]

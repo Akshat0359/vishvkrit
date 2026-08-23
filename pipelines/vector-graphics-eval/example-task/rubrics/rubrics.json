@@ -1,0 +1,95 @@
+[
+  {
+    "group": "semantic_content_accuracy",
+    "guidance": "Require exact visible text and state identity. Approximate wording, missing punctuation, or substituted labels fail the affected item.",
+    "items": [
+      {
+        "name": "initialization_label_exact",
+        "predicate": "Does the Initialisation oval contain exactly the word Initialisation once, with no substituted or additional text?",
+        "weight": 5
+      },
+      {
+        "name": "termination_label_exact",
+        "predicate": "Does the Terminé oval contain exactly the accented word Terminé once, with no substituted or additional text?",
+        "weight": 5
+      },
+      {
+        "name": "ready_label_exact",
+        "predicate": "Does Prêt (en attente) reproduce the accented word and parenthetical phrase exactly, without missing or substituted characters?",
+        "weight": 5
+      },
+      {
+        "name": "sleep_label_exact",
+        "predicate": "Does Endormi (bloqué) reproduce the accented parenthetical phrase exactly, without missing or substituted characters?",
+        "weight": 5
+      },
+      {
+        "name": "execution_label_exact",
+        "predicate": "Does Élu (exécution) reproduce the accented word and parenthetical phrase exactly, without missing or substituted characters?",
+        "weight": 5
+      }
+    ]
+  },
+  {
+    "group": "transition_topology_and_direction",
+    "guidance": "Judge connector endpoints and arrow direction as diagram semantics. A nearby line or reversed arrow does not receive credit.",
+    "items": [
+      {
+        "name": "initialization_to_ready_exact",
+        "predicate": "Does the centered vertical arrow connect only the Initialisation oval to Prêt (en attente), with its arrowhead pointing toward Prêt (en attente)?",
+        "weight": 5
+      },
+      {
+        "name": "ready_to_termination_exact",
+        "predicate": "Does the diagonal arrow to Terminé start at Prêt (en attente) and terminate at the Terminé oval, with no reversed arrowhead?",
+        "weight": 5
+      },
+      {
+        "name": "sleep_to_ready_exact",
+        "predicate": "Does the horizontal left arrow start at Endormi (bloqué) and terminate at Prêt (en attente), with no right-pointing duplicate?",
+        "weight": 5
+      },
+      {
+        "name": "ready_execution_pair_exact",
+        "predicate": "Are the left bidirectional arrows exactly two opposite-directed connectors between Prêt (en attente) and Élu (exécution), with no additional left-side transition?",
+        "weight": 5
+      },
+      {
+        "name": "sleep_execution_pair_exact",
+        "predicate": "Are the right bidirectional arrows exactly two opposite-directed connectors between Endormi (bloqué) and Élu (exécution), with no additional right-side transition?",
+        "weight": 5
+      }
+    ]
+  },
+  {
+    "group": "inventory_and_integrity",
+    "guidance": "Reject omissions, duplicates, and visible additions even when the candidate retains a broadly similar composition.",
+    "items": [
+      {
+        "name": "state_inventory_exact",
+        "predicate": "Does the candidate contain exactly five state ovals with the Initialisation oval through Élu (exécution) accounting for all five and no additional state oval?",
+        "weight": 5
+      },
+      {
+        "name": "arrowhead_inventory_exact",
+        "predicate": "Are there exactly seven black triangular arrowheads and no connector or arrowhead beyond the seven reference transitions?",
+        "weight": 5
+      },
+      {
+        "name": "external_text_inventory_exact",
+        "predicate": "Is the Mémoire vive heading the only text outside the five state ovals, with no legend or stray annotation?",
+        "weight": 5
+      },
+      {
+        "name": "lower_region_content_exact",
+        "predicate": "Does the lower pale green field contain exactly three state ovals plus the Mémoire vive heading as its only non-connector content?",
+        "weight": 5
+      },
+      {
+        "name": "background_region_inventory_exact",
+        "predicate": "Are the upper pale cream band and lower pale green field the only background regions, separated by one horizontal gray divider with no extra panel?",
+        "weight": 5
+      }
+    ]
+  }
+]

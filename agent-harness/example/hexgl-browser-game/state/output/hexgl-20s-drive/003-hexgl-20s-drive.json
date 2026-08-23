@@ -1,0 +1,370 @@
+{
+  "action": "step",
+  "ok": true,
+  "step": 3,
+  "action_name": "hexgl-20s-drive",
+  "name": "step-003",
+  "duration": 20000,
+  "startState": {
+    "generic": {
+      "url": "http://127.0.0.1:8765/index.html",
+      "title": "HexGL by BKcore",
+      "viewport": {
+        "width": 1024,
+        "height": 620,
+        "devicePixelRatio": 1
+      },
+      "activeElement": {
+        "tagName": "BODY",
+        "id": null,
+        "className": ""
+      },
+      "canvases": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 620,
+          "clientWidth": 1024,
+          "clientHeight": 620,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 620,
+          "clientWidth": 1024,
+          "clientHeight": 620,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "timestamp": "2026-06-29T06:27:45.376Z"
+    },
+    "custom": {
+      "visibleStep": "step-4",
+      "canvases": 2,
+      "bodyText": ""
+    }
+  },
+  "endState": {
+    "generic": {
+      "url": "http://127.0.0.1:8765/index.html",
+      "title": "HexGL by BKcore",
+      "viewport": {
+        "width": 1024,
+        "height": 620,
+        "devicePixelRatio": 1
+      },
+      "activeElement": {
+        "tagName": "BODY",
+        "id": null,
+        "className": ""
+      },
+      "canvases": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 620,
+          "clientWidth": 1024,
+          "clientHeight": 620,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 620,
+          "clientWidth": 1024,
+          "clientHeight": 620,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "timestamp": "2026-06-29T06:28:05.615Z"
+    },
+    "custom": {
+      "visibleStep": "step-4",
+      "canvases": 2,
+      "bodyText": ""
+    }
+  },
+  "captures": [
+    {
+      "at": 0,
+      "path": "/Users/dhamma/code/test2/state/output/hexgl-20s-drive/003-hexgl-20s-drive-00000ms.png",
+      "state": {
+        "generic": {
+          "url": "http://127.0.0.1:8765/index.html",
+          "title": "HexGL by BKcore",
+          "viewport": {
+            "width": 1024,
+            "height": 620,
+            "devicePixelRatio": 1
+          },
+          "activeElement": {
+            "tagName": "BODY",
+            "id": null,
+            "className": ""
+          },
+          "canvases": [
+            {
+              "index": 0,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "index": 1,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "timestamp": "2026-06-29T06:27:45.687Z"
+        },
+        "custom": {
+          "visibleStep": "step-4",
+          "canvases": 2,
+          "bodyText": ""
+        }
+      }
+    },
+    {
+      "at": 5000,
+      "path": "/Users/dhamma/code/test2/state/output/hexgl-20s-drive/003-hexgl-20s-drive-05000ms.png",
+      "state": {
+        "generic": {
+          "url": "http://127.0.0.1:8765/index.html",
+          "title": "HexGL by BKcore",
+          "viewport": {
+            "width": 1024,
+            "height": 620,
+            "devicePixelRatio": 1
+          },
+          "activeElement": {
+            "tagName": "BODY",
+            "id": null,
+            "className": ""
+          },
+          "canvases": [
+            {
+              "index": 0,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "index": 1,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "timestamp": "2026-06-29T06:27:50.559Z"
+        },
+        "custom": {
+          "visibleStep": "step-4",
+          "canvases": 2,
+          "bodyText": ""
+        }
+      }
+    },
+    {
+      "at": 10000,
+      "path": "/Users/dhamma/code/test2/state/output/hexgl-20s-drive/003-hexgl-20s-drive-10000ms.png",
+      "state": {
+        "generic": {
+          "url": "http://127.0.0.1:8765/index.html",
+          "title": "HexGL by BKcore",
+          "viewport": {
+            "width": 1024,
+            "height": 620,
+            "devicePixelRatio": 1
+          },
+          "activeElement": {
+            "tagName": "BODY",
+            "id": null,
+            "className": ""
+          },
+          "canvases": [
+            {
+              "index": 0,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "index": 1,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "timestamp": "2026-06-29T06:27:55.638Z"
+        },
+        "custom": {
+          "visibleStep": "step-4",
+          "canvases": 2,
+          "bodyText": ""
+        }
+      }
+    },
+    {
+      "at": 15000,
+      "path": "/Users/dhamma/code/test2/state/output/hexgl-20s-drive/003-hexgl-20s-drive-15000ms.png",
+      "state": {
+        "generic": {
+          "url": "http://127.0.0.1:8765/index.html",
+          "title": "HexGL by BKcore",
+          "viewport": {
+            "width": 1024,
+            "height": 620,
+            "devicePixelRatio": 1
+          },
+          "activeElement": {
+            "tagName": "BODY",
+            "id": null,
+            "className": ""
+          },
+          "canvases": [
+            {
+              "index": 0,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "index": 1,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "timestamp": "2026-06-29T06:28:00.627Z"
+        },
+        "custom": {
+          "visibleStep": "step-4",
+          "canvases": 2,
+          "bodyText": ""
+        }
+      }
+    },
+    {
+      "at": 20000,
+      "path": "/Users/dhamma/code/test2/state/output/hexgl-20s-drive/003-hexgl-20s-drive-20000ms.png",
+      "state": {
+        "generic": {
+          "url": "http://127.0.0.1:8765/index.html",
+          "title": "HexGL by BKcore",
+          "viewport": {
+            "width": 1024,
+            "height": 620,
+            "devicePixelRatio": 1
+          },
+          "activeElement": {
+            "tagName": "BODY",
+            "id": null,
+            "className": ""
+          },
+          "canvases": [
+            {
+              "index": 0,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "index": 1,
+              "width": 1024,
+              "height": 620,
+              "clientWidth": 1024,
+              "clientHeight": 620,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "timestamp": "2026-06-29T06:28:05.590Z"
+        },
+        "custom": {
+          "visibleStep": "step-4",
+          "canvases": 2,
+          "bodyText": ""
+        }
+      }
+    }
+  ],
+  "commands": [
+    {
+      "from": 0,
+      "to": 20000,
+      "key": "accelerate",
+      "resolvedKey": "ArrowUp"
+    },
+    {
+      "from": 1500,
+      "to": 2600,
+      "key": "left",
+      "resolvedKey": "ArrowLeft"
+    },
+    {
+      "from": 4200,
+      "to": 5400,
+      "key": "right",
+      "resolvedKey": "ArrowRight"
+    },
+    {
+      "from": 7500,
+      "to": 8500,
+      "key": "left",
+      "resolvedKey": "ArrowLeft"
+    },
+    {
+      "from": 11000,
+      "to": 12500,
+      "key": "right",
+      "resolvedKey": "ArrowRight"
+    },
+    {
+      "from": 15000,
+      "to": 16200,
+      "key": "left",
+      "resolvedKey": "ArrowLeft"
+    },
+    {
+      "from": 17500,
+      "to": 18800,
+      "key": "right",
+      "resolvedKey": "ArrowRight"
+    }
+  ],
+  "clicks": [],
+  "resultPath": "/Users/dhamma/code/test2/state/output/hexgl-20s-drive/003-hexgl-20s-drive.json"
+}

@@ -1,0 +1,58 @@
+schema_version = "1.2"
+group = "audio-editing"
+client_category = 8
+artifacts = ["/app/output"]
+
+[task]
+name = "harbor/example-task"
+description = "Arrange a cohesive hip-hop/R&B song from a deliberately heterogeneous pack of vocal and instrumental source clips."
+keywords = ["audio-mixing", "music-production", "hip-hop", "rnb", "sample-arrangement"]
+
+[[sources]]
+source_name = "rise-up-lexus-black"
+source_url = "https://earsketch.gatech.edu/earsketch2/?sharing=gZawXE8Wcmujm6qr16I-Sg"
+source_type = "earsketch-share"
+source_license = "evaluation-only"
+source_revision = "share:gZawXE8Wcmujm6qr16I-Sg"
+source_provenance = "Twenty-two audio clips actually executed by Lexus Black's deterministic Rise Up EarSketch arrangement; unused soundbank declarations were excluded, and the human render and arrangement remain hidden oracle material."
+derived_files = []
+notes = "The solver sees the raw FLAC source pack and its metadata, but not the human arrangement or golden render."
+
+[metadata]
+difficulty = "hard"
+category = "audio-&-video-technicians"
+subcategory = "sample-based-music-production"
+modalities = ["text", "audio"]
+action_kinds = ["terminal"]
+coding_actions = true
+grading = "hybrid-deterministic-audio-rubric-judge"
+
+[verifier]
+timeout_sec = 1800.0
+
+[verifier.env]
+OPENROUTER_API_KEY = "${OPENROUTER_API_KEY}"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 2400.0
+cpus = 8
+memory_mb = 16384
+storage_mb = 30720
+gpus = 0
+allow_internet = true
+workdir = "/app"
+mcp_servers = []
+
+[environment.env]
+[solution.env]
+
+[traces]
+oracle = "s3://vishvkrit/job-artifacts/sample-based-music-production/20260809-111406-audio-smoke/audio-smoke/task__72UNwti"
+nop = "s3://vishvkrit/job-artifacts/sample-based-music-production/20260809-111406-audio-smoke/audio-smoke/task__ajFPpUa"
+agent_1 = "s3://vishvkrit/job-artifacts/sample-based-music-production/20260809-111406-audio-smoke/audio-smoke/task__pCbXCJ5"
+agent_2 = "s3://vishvkrit/job-artifacts/sample-based-music-production/20260809-111406-audio-smoke/audio-smoke/task__gfQ6NAJ"
+agent_3 = "s3://vishvkrit/job-artifacts/sample-based-music-production/20260809-111406-audio-smoke/audio-smoke/task__HzjD9ri"
+agent_4 = "s3://vishvkrit/job-artifacts/sample-based-music-production/20260809-111406-audio-smoke/audio-smoke/task__qzUuNYc"

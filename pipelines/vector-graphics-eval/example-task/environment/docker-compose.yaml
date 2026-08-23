@@ -1,0 +1,76 @@
+services:
+  main:
+    build:
+      context: .
+      dockerfile: main.Dockerfile
+    depends_on:
+      computer-mcp:
+        condition: service_healthy
+    environment:
+      NO_PROXY: computer-mcp,localhost,127.0.0.1
+      no_proxy: computer-mcp,localhost,127.0.0.1
+    volumes:
+      - workspace:/workspace
+      - downloads:/downloads
+    # This network must remain available so the GUI-only agent can reach the
+    # computer MCP server. Solver shell/CLI/web actions are forbidden by task
+    # metadata and instructions, not by disabling all container networking.
+    # The GUI surface is Inkscape running on the computer-mcp desktop.
+    networks:
+      - agent-net
+
+  computer-mcp:
+    build:
+      context: .
+      dockerfile: computer-mcp.Dockerfile
+    environment:
+      WIDTH: "${BROWSER_VIEWPORT_WIDTH:-1280}"
+      HEIGHT: "${BROWSER_VIEWPORT_HEIGHT:-800}"
+      DISPLAY_NUM: "1"
+      WORKSPACE_DIR: /workspace
+      DOWNLOAD_DIR: /downloads
+      MCP_SCREENSHOTS_DIR: /tmp/mcp-screenshots
+      BLOCK_EXTERNAL_EGRESS: "1"
+      NO_PROXY: localhost,127.0.0.1
+      no_proxy: localhost,127.0.0.1
+    # Required for the runtime firewall that blocks desktop-side
+    # external egress while preserving local X11/MCP operation.
+    cap_add:
+      - NET_ADMIN
+    expose:
+      - "8000"
+      - "5900"
+    ports:
+      - target: 8000
+        published: "0"
+        protocol: tcp
+        host_ip: 127.0.0.1
+      - target: 5900
+        published: "0"
+        protocol: tcp
+        host_ip: 127.0.0.1
+    volumes:
+      - workspace:/workspace
+      - downloads:/downloads
+      # Screenshot recordings stay in the sidecar-only volume. The computer
+      # tool returns screenshots normally, but the solver container cannot
+      # copy or crop the recorded files into /workspace.
+      - mcp-screenshots:/tmp/mcp-screenshots
+    networks:
+      - agent-net
+      - browser-net
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; s=socket.create_connection(('localhost',8000),timeout=2); s.close()"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  workspace:
+  downloads:
+  mcp-screenshots:
+
+networks:
+  agent-net:
+  browser-net:
+    internal: true

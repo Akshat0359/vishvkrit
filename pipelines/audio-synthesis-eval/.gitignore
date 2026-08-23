@@ -1,0 +1,7 @@
+.credentials.yaml
+.runtime.*.yaml
+__pycache__/
+*.pyc
+.pytest_cache/
+.librarian-state/
+.librarian-stamps/

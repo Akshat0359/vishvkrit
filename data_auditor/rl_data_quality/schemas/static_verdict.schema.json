@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_name",
+    "prompt_clarity",
+    "is_agentic",
+    "prompt_quality_rationale",
+    "problematic_rubrics",
+    "rubric_quality_rationale",
+    "problematic_tests",
+    "test_quality_rationale",
+    "criteria_completeness",
+    "uncovered_requirements",
+    "has_redundancies",
+    "score_distribution_reasonable",
+    "coverage_and_balance_rationale",
+    "is_self_contained",
+    "input_adequacy",
+    "environment_adequacy",
+    "missing_data",
+    "missing_tools",
+    "task_adequacy_rationale",
+    "error"
+  ],
+  "properties": {
+    "task_name": {
+      "type": "string"
+    },
+    "prompt_clarity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "is_agentic": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "prompt_quality_rationale": {
+      "type": "string"
+    },
+    "problematic_rubrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rubric_number",
+          "criterion",
+          "issue",
+          "rationale"
+        ],
+        "properties": {
+          "rubric_number": {
+            "type": "integer"
+          },
+          "criterion": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string",
+            "enum": [
+              "not_evaluable",
+              "inaccurate",
+              "sign_error",
+              "overly_specific"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rubric_quality_rationale": {
+      "type": "string"
+    },
+    "problematic_tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "test_name",
+          "issue_type",
+          "rationale"
+        ],
+        "properties": {
+          "test_name": {
+            "type": "string"
+          },
+          "issue_type": {
+            "type": "string",
+            "enum": [
+              "incorrect_assertion",
+              "wrong_endpoint",
+              "brittle_match",
+              "tautological",
+              "other"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "test_quality_rationale": {
+      "type": "string"
+    },
+    "criteria_completeness": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "uncovered_requirements": {
+      "type": "string"
+    },
+    "has_redundancies": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "score_distribution_reasonable": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "coverage_and_balance_rationale": {
+      "type": "string"
+    },
+    "is_self_contained": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "input_adequacy": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "environment_adequacy": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "missing_data": {
+      "type": "string"
+    },
+    "missing_tools": {
+      "type": "string"
+    },
+    "task_adequacy_rationale": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string"
+    }
+  }
+}

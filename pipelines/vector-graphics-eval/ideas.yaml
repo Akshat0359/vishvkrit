@@ -1,0 +1,418 @@
+# Professional niche-vector reconstruction ideas for the Inkscape pipeline.
+# Each idea describes a raster reference that the solver must rebuild as clean,
+# editable SVG in Inkscape. Favor artifacts that look commissioned for a trade,
+# laboratory, publication, control room, fabrication shop, or civic institution
+# rather than generic clip art or consumer illustrations. References should be
+# achievable with ordinary GUI vector operations: shapes, paths, text, fills,
+# strokes, clipping, and simple linear or radial gradients.
+#
+# Aim for roughly 18-40 visible vector objects or distinct path segments, with
+# meaningful hierarchy, measured spacing, specialist notation, repeated systems,
+# or layered construction. Avoid photorealism, anatomical gore, gradient meshes,
+# complex filters, auto-tracing, and references whose value depends on a famous
+# artist, proprietary typeface, real brand identity, copyrighted character, or
+# protected product design. Use invented names and neutral data where needed.
+# Prefer self-authored references or individually verified public-domain, CC0,
+# CC BY, or similarly permissive sources; record the exact license for every
+# source. A permissive host is not proof that every hosted asset is reusable.
+ideas:
+- idea: |
+    ## Letterpress printer's imposition sheet
+    Find a print-production diagram showing an eight-page signature with page
+    boxes, folio numbers, fold and trim marks, gripper edge, color bars, and
+    registration targets. Rebuild the exact sheet geometry, marks, and labels.
+- idea: |
+    ## Carton dieline with finishing layers
+    Source an unbranded folding-carton development with cut paths, crease paths,
+    glue flap, bleed boundary, safe zone, spot-varnish panels, and dimension
+    callouts. Match the line-code hierarchy, tabs, radii, and production key.
+- idea: |
+    ## Woven care-label specification
+    Locate a garment-trim artwork sheet containing a label face, fold allowances,
+    weave-safe border, fiber text, care pictograms, color chips, and scale note.
+    Recreate the tiny symbol system, alignment, guides, and restrained typography.
+- idea: |
+    ## Embroidery digitizing route map
+    Pick a stitch-planning graphic for an original patch with fill regions,
+    satin borders, underlay directions, entry and exit points, jump paths, and
+    thread sequence. Rebuild the contour bands, directional marks, and legend.
+- idea: |
+    ## Ceramic decal separation plate
+    Find a studio-production sheet for a generic ornamental cup decal with three
+    flat color separations, trapping overlaps, firing marks, registration crosses,
+    and a curved placement guide. Match the nested motifs and prepress notation.
+- idea: |
+    ## Laser-cut marquetry inlay plan
+    Source a decorative panel drawing composed of fitted wood-veneer pieces,
+    kerf offsets, grain-direction arrows, numbered parts, border strips, and a
+    material key. Recreate the interlocking paths, labels, and tonal species map.
+- idea: |
+    ## Stained-glass lead-came cartoon
+    Locate a full-size workshop pattern with flowing glass pieces, double-line
+    lead channels, cut numbers, grain arrows, border came, and a compact color
+    schedule. Match the closed regions, junction logic, and handwritten-style tags.
+- idea: |
+    ## CNC router nesting board
+    Find a fabrication layout nesting several furniture parts on one rectangular
+    sheet, with dog-bone corners, hold-down zones, toolpath arrows, part IDs, and
+    waste areas. Rebuild the optimized spacing, contours, drill points, and key.
+- idea: |
+    ## Sheet-metal bend allowance flat
+    Pick a small enclosure blank with cut profile, bend centerlines, bend-up and
+    bend-down symbols, corner reliefs, holes, datums, and a bend table. Match the
+    line weights, dimension chains, symbols, and title block.
+- idea: |
+    ## Injection-mold gate study
+    Source a simplified molding-engineering plate showing a part silhouette,
+    runner tree, sprue, gates, ejector-pin circles, weld lines, and numbered notes.
+    Recreate the balanced branching, overlays, callouts, and defect legend.
+- idea: |
+    ## PCB assembly fabrication drawing
+    Locate a generic circuit-board outline with mounting holes, keep-out regions,
+    fiducials, component courtyards, polarity marks, dimension arrows, and layer
+    legend. Match the precise orthogonal geometry and standardized line styles.
+- idea: |
+    ## Cable-harness formboard
+    Find an automotive-style but unbranded harness drawing with branching cable
+    bundles, connector silhouettes, breakout lengths, clip points, wire labels,
+    and a connector table. Rebuild the routed strokes, nodes, and measurements.
+- idea: |
+    ## Pneumatic pick-and-place circuit
+    Source an industrial fluid-power schematic containing a cylinder, directional
+    valve, flow controls, filter-regulator, silencers, sensors, and numbered ports.
+    Match the standard-looking symbols, line junctions, states, and component tags.
+- idea: |
+    ## Refrigeration pressure-enthalpy cycle
+    Pick a technical chart with a saturation dome, compressor cycle polygon,
+    state-point badges, pressure and enthalpy axes, dashed guides, and process
+    labels. Rebuild the smooth envelope, precise plotting, ticks, and annotation.
+- idea: |
+    ## District-heating substation schematic
+    Find a clean P&ID-style diagram with primary and secondary loops, heat
+    exchanger, pumps, strainers, control valves, meters, arrows, and equipment
+    tags. Recreate the routed piping, symbol grammar, and loop color hierarchy.
+- idea: |
+    ## Cleanroom airflow zoning plan
+    Locate a top-down facility diagram showing rooms, pressure classes, supply
+    diffusers, return grilles, door swings, airflow arrows, airlocks, and a key.
+    Match the architectural geometry, hatch families, symbols, and room labels.
+- idea: |
+    ## Fire-sprinkler riser diagram
+    Source a vertical building-services schematic with incoming main, alarm valve,
+    test drain, floor branches, gauges, flow switches, and pipe-size annotations.
+    Rebuild the line hierarchy, fittings, tags, and stacked-floor organization.
+- idea: |
+    ## Elevator traffic zoning diagram
+    Pick a tall-building operational graphic with several lift shafts, sky lobby,
+    transfer floors, service car, colored floor zones, express runs, and a legend.
+    Match the vertical rhythm, car icons, brackets, connectors, and labels.
+- idea: |
+    ## Acoustic reflection plan
+    Find an auditorium plan with stage, seating blocks, wall reflectors, source
+    point, direct and reflected ray paths, delay values, and material hatch key.
+    Recreate the fan geometry, room outline, rays, and technical annotation.
+- idea: |
+    ## Theatre fly-system line set
+    Locate a stage-rigging elevation with battens, loft blocks, head block,
+    counterweight arbor, purchase line, numbered line sets, and movement arrows.
+    Match the fine cable routes, repeated hardware, structural frame, and tags.
+- idea: |
+    ## Broadcast studio signal flow
+    Source a control-room schematic routing cameras, microphones, switcher,
+    graphics engine, audio desk, recorder, and program outputs through coded
+    connectors. Rebuild the equipment blocks, port rows, buses, and route colors.
+- idea: |
+    ## Cinema lens-format comparison plate
+    Pick a cinematography reference comparing original generic sensor gates,
+    projected image circles, crop regions, safe areas, aspect-ratio labels, and
+    focal-length notes. Match the nested frames, masks, measurements, and key.
+- idea: |
+    ## Stage-lighting focus chart
+    Find a venue lighting plan with truss bars, fixture symbols, beam wedges,
+    circuit numbers, gel colors, focus positions, and a fixture schedule. Rebuild
+    the symbol rotations, overlapping beams, callouts, and plotted geometry.
+- idea: |
+    ## Museum exhibit elevation schedule
+    Locate an exhibition wall elevation with framed-object placeholders, label
+    rails, centerline heights, casework, accessibility clearances, dimensions,
+    and item codes. Match the modular spacing and disciplined annotation system.
+- idea: |
+    ## Archival box storage map
+    Source a collection-management diagram of shelves, bays, box ranges, quarantine
+    area, environmental sensors, aisle arrows, and locator-code legend. Recreate
+    the dense grid, indexed zones, symbols, and wayfinding hierarchy.
+- idea: |
+    ## Conservation treatment map
+    Pick a paper-conservation condition diagram showing a neutral manuscript
+    outline overlaid with tear paths, loss regions, tide lines, stains, repairs,
+    numbered flags, and a condition key. Match the coded overlays and leaders.
+- idea: |
+    ## Archaeological pottery profile plate
+    Find a publication plate of several invented vessel rim and base fragments,
+    each drawn in section with centerline, reconstructed contour, hatch fill,
+    scale bar, and catalog number. Rebuild the symmetric profiles and plate layout.
+- idea: |
+    ## Epigraphic inscription facsimile
+    Source a public-domain or invented carved-stone rubbing diagram with irregular
+    letter grooves, damaged zones, restored characters in outline, line numbers,
+    scale, and editorial key. Match the path character and scholarly conventions.
+- idea: |
+    ## Numismatic die-axis catalog plate
+    Locate a museum-style sheet of generic ancient coin faces with rim circles,
+    simplified relief motifs, die-axis arrows, diameter gauges, accession labels,
+    and scale bars. Recreate the measured arrangement without copying modern money.
+- idea: |
+    ## Heraldic hatch proof sheet
+    Pick a historical, public-domain heraldry reference demonstrating an invented
+    shield divided into tincture hatch patterns, charges, crest construction,
+    blazon labels, and line-weight samples. Match the engraving-like vector strokes.
+- idea: |
+    ## Type-foundry glyph anatomy specimen
+    Find an original or open-font proof page enlarging several glyphs with baseline,
+    x-height, overshoot, sidebearings, Bézier nodes, serif labels, and spacing pairs.
+    Recreate the black forms, red construction overlays, guides, and captions.
+- idea: |
+    ## Variable-font designspace map
+    Source a typography engineering graphic with weight and width axes, master
+    glyphs at corners, interpolation instances, coordinate badges, and connecting
+    guides. Match the repeated open-font letterforms and systematic page layout.
+- idea: |
+    ## Music-engraving spacing proof
+    Locate a short public-domain or invented score fragment annotated with beat
+    columns, collision boxes, slur control points, optical offsets, and spacing
+    arrows. Rebuild the staff system, notation shapes, and editorial overlays.
+- idea: |
+    ## Book designer's baseline-grid spread
+    Pick an editorial production mockup with facing pages, margin construction,
+    modular columns, baseline grid, image blocks, folios, caption zones, and
+    crop marks. Match the typographic gray, guides, alignments, and page furniture.
+- idea: |
+    ## Critical-edition stemma codicum
+    Find a scholarly manuscript-family diagram with lost archetype, branching
+    witnesses, contamination links, century bands, sigla, uncertain relations,
+    and a legend. Recreate the tree routing, dashed hypotheses, and compact labels.
+- idea: |
+    ## Library shelf-classification bay
+    Source an information-design panel mapping a specialist collection across
+    shelves using range codes, category bands, call-number examples, overflow
+    arrows, and locator key. Match the bay geometry and dense but orderly type.
+- idea: |
+    ## Parliamentary seating chart
+    Locate a neutral, fictional chamber diagram with curved seat rows, party-color
+    groupings, speaker desk, aisles, accessible positions, counts, and a legend.
+    Rebuild the repeated radial seats and avoid real party names or emblems.
+- idea: |
+    ## Election ballot optical layout
+    Find a fictional ballot-production proof with contest blocks, response ovals,
+    timing marks, fold exclusion, instruction panel, language divisions, and
+    printer notes. Recreate the strict grid without real candidates or jurisdictions.
+- idea: |
+    ## Emergency operations status board
+    Source a fictional incident-command wall graphic with operational periods,
+    unit cards, sector map, resource-state badges, priority strip, and timestamp
+    panel. Match the modular board, coded statuses, and utilitarian hierarchy.
+- idea: |
+    ## Wildland fire division map
+    Pick a fictional topographic incident map with fire perimeter, divisions,
+    safety zones, dozer line, water points, helispot, access routes, and symbol
+    legend. Recreate the layered operational symbology using neutral place names.
+- idea: |
+    ## Avalanche forecast danger rose
+    Find a mountain-safety bulletin with elevation bands, aspect rose, colored
+    danger sectors, problem icons, likelihood-size matrix, and travel advice
+    blocks. Match the radial wedges, matrix marks, and information hierarchy.
+- idea: |
+    ## Search-and-rescue sweep plan
+    Locate a fictional wilderness grid with probability zones, parallel sweep
+    tracks, clue markers, team routes, command post, terrain obstacles, and scale.
+    Rebuild the overlays, direction arrows, coded labels, and map furniture.
+- idea: |
+    ## Hydrographic sounding fair sheet
+    Source a historical public-domain or self-authored harbor survey with shoreline,
+    spot soundings, depth curves, drying heights, seabed abbreviations, lead-line
+    tracks, compass, and scale. Match the fine cartographic density and hierarchy.
+- idea: |
+    ## Cadastral parcel mutation sketch
+    Pick a fictional land-record diagram showing original and proposed boundaries,
+    bearings, distances, monuments, easement strip, parcel areas, north arrow,
+    and change table. Recreate the survey line styles and measured callouts.
+- idea: |
+    ## Geologic drill-core log
+    Find a professional borehole column with depth scale, lithology patterns,
+    recovery blocks, fracture marks, sample intervals, groundwater level, and
+    coded notes. Rebuild the narrow stacked layout, hatches, symbols, and legend.
+- idea: |
+    ## Seismic reflection interpretation
+    Locate a simplified subsurface section with layered horizons, fault traces,
+    well ties, time scale, picked markers, uncertainty zones, and color key.
+    Match the repeated wavy strata, offsets, overlays, and scientific annotation.
+- idea: |
+    ## Mine ventilation network
+    Source an underground operations diagram with shafts, levels, intake and
+    return airways, regulators, fans, doors, flow quantities, and escape route.
+    Rebuild the branching topology, arrow coding, nodes, and compact legend.
+- idea: |
+    ## Quarry blast-hole pattern
+    Pick a safe, non-instructional planning graphic focused on visual layout:
+    bench outline, staggered hole grid, delay-sequence colors, exclusion boundary,
+    scale, and generic legend. Omit explosive quantities and operational parameters.
+- idea: |
+    ## Precision irrigation valve map
+    Find a greenhouse plan divided into crop beds and irrigation zones, with
+    mains, laterals, valves, filters, pressure points, flow arrows, and zone key.
+    Recreate the repeated bed geometry, routed lines, nodes, and identifiers.
+- idea: |
+    ## Vineyard pruning architecture plate
+    Source a viticulture training graphic comparing three vine-training systems
+    with trunks, cordons, canes, spur positions, trellis wires, cut marks, and
+    seasonal labels. Match the organic linework and measured repeated frames.
+- idea: |
+    ## Seed-cleaning machine flow
+    Locate an agricultural process schematic with intake hopper, screens, air
+    column, elevators, reject streams, clean-seed bins, inspection ports, and
+    material arrows. Rebuild the equipment silhouettes and branching flow paths.
+- idea: |
+    ## Aquaculture recirculation loop
+    Pick a facility-flow diagram with culture tanks, drum filter, biofilter,
+    oxygen cone, sump, pump, UV chamber, sensors, and bypass lines. Match the
+    water routes, equipment symbols, arrow direction, and operating-state legend.
+- idea: |
+    ## Hatchery pedigree spawning plan
+    Find a neutral genetics-management diagram with broodstock IDs, paired crosses,
+    family groups, pooled offspring, excluded links, cohort colors, and a key.
+    Recreate the disciplined network without depicting proprietary breeds.
+- idea: |
+    ## Veterinary gait-analysis plot
+    Source an animal-movement research plate showing simplified hoof trajectories,
+    stance intervals, force curves, phase bands, event markers, axes, and concise
+    annotations. Match the synchronized panels without anatomical or clinical gore.
+- idea: |
+    ## Microscopy plate-layout planner
+    Locate a laboratory slide map with specimen zones, control wells, fiducial
+    marks, scan tiles, overlap bands, focus points, acquisition order, and scale.
+    Rebuild the precise nested rectangles, coordinates, and color-coded schedule.
+- idea: |
+    ## Flow-cytometry gating strategy
+    Find a publication-style multipanel figure of invented scatter plots with
+    polygon gates, parent percentages, arrows between panels, quadrant labels,
+    and sample key. Recreate the dot fields, gate contours, axes, and hierarchy.
+- idea: |
+    ## Protein-purification chromatogram
+    Source a scientific results figure with two overlaid traces, fraction bands,
+    collection tubes, buffer-gradient line, peak labels, axis ticks, and inset
+    gel lanes made from vector rectangles. Match the plotting and panel alignment.
+- idea: |
+    ## Crystallography reciprocal-lattice map
+    Pick a diffraction indexing diagram with a regular spot lattice, systematic
+    absences, basis vectors, indexed reflections, resolution rings, and an inset
+    unit cell. Rebuild the scaled circles, guides, notation, and geometric precision.
+- idea: |
+    ## Materials phase diagram
+    Locate a ternary composition chart with phase regions, tie lines, invariant
+    points, sample markers, temperature note, vertex labels, and legend. Match
+    the triangular grid, smooth boundaries, hatching, and scientific typography.
+- idea: |
+    ## Battery cell stack exploded plate
+    Find a neutral technical illustration of a pouch-cell stack with current
+    collectors, electrode sheets, separator, tabs, enclosure, assembly arrows,
+    and numbered material key. Rebuild the offset layers and crisp axonometric view.
+- idea: |
+    ## Semiconductor wafer process traveler
+    Source a clean manufacturing infographic showing an invented wafer moving
+    through deposition, lithography, etch, implant, inspection, and test, with
+    section thumbnails, route arrows, step codes, and status gates.
+- idea: |
+    ## Optical table beam-path layout
+    Pick a laboratory plan with laser source, mirrors, beam splitters, lenses,
+    detector, blocked branch, beam waist marks, component IDs, and coordinate grid.
+    Recreate the precise rays, optical symbols, mounts, and alignment annotations.
+- idea: |
+    ## Fiber-optic splice enclosure tray
+    Find a telecom installation diagram with incoming cables, buffer tubes,
+    splice sleeves, slack-storage loops, splitter, numbered output fibers, and
+    routing rules. Match the smooth color-coded paths and constrained tray geometry.
+- idea: |
+    ## Data-center rack elevation
+    Locate a fictional rack face with patch panels, switches, blanking plates,
+    power units, server rows, unit numbers, redundant network routes, and capacity
+    summary. Rebuild the dense modular grid without real vendor designs or logos.
+- idea: |
+    ## Railway interlocking control panel
+    Source a fictional station panel with track circuits, turnouts, platform
+    blocks, signal lamps, route buttons, occupancy states, and a small symbol key.
+    Match the angular track grammar, indicator rhythm, and operational labeling.
+- idea: |
+    ## Tram overhead-wire sectioning plan
+    Pick a transit power diagram showing parallel tracks, contact-wire sections,
+    isolators, substations, feeder cables, neutral gaps, switches, and section IDs.
+    Rebuild the linear topology, coded symbols, and route hierarchy.
+- idea: |
+    ## Container-terminal stowage bay plan
+    Find a fictional vessel-bay diagram with container cells, size types, weight
+    classes, refrigerated slots, hazardous segregation placeholders, totals, and
+    row-tier coordinates. Match the strict grid and encoded color system.
+- idea: |
+    ## Aircraft turnaround stand plan
+    Locate a generic airport-apron diagram with aircraft safety envelope, service
+    roads, belt loader, catering truck, fuel zone, passenger path, cones, and
+    timed task bands. Avoid identifiable aircraft liveries and proprietary marks.
+- idea: |
+    ## Sailmaker's panel development
+    Source a lofting plan for a generic triangular sail with broadseam curves,
+    panel seams, reef patches, edge tapes, radial reinforcements, draft stripes,
+    dimensions, and material legend. Rebuild the flowing measured construction.
+- idea: |
+    ## Ship stability loading diagram
+    Pick a neutral naval-architecture graphic with hull section, tank fills,
+    cargo blocks, center-of-gravity markers, buoyancy point, draft marks, and
+    moment table. Match the sectional geometry and disciplined technical notation.
+- idea: |
+    ## Orbital ground-station pass chart
+    Find a mission-operations graphic with polar sky plot, horizon mask, one
+    satellite pass, acquisition and loss points, azimuth ticks, elevation rings,
+    timeline strip, and tracking-state key. Use fictional mission identifiers.
+- idea: |
+    ## Planetary rover traverse log
+    Source a fictional mission map with contour background, traverse path, sols,
+    science stops, hazard polygons, communication points, scale, and elevation
+    profile inset. Avoid copying protected mission emblems or proprietary imagery.
+- idea: |
+    ## Observatory instrument field mask
+    Locate an astronomy planning plate with circular field of view, detector-chip
+    footprints, guide-star boxes, target markers, diffraction-spike exclusion,
+    orientation arrows, coordinate ticks, and observation labels.
+- idea: |
+    ## Weather-balloon skew-T teaching plate
+    Pick a professional meteorology chart with skewed temperature grid, pressure
+    levels, invented temperature and dew-point traces, wind barbs, parcel path,
+    shaded stability region, and compact index table.
+- idea: |
+    ## Airspace sector coordination map
+    Find a fictional aviation chart with sector polygons, airway centerlines,
+    waypoint symbols, altitude bands, handoff gates, restricted-area hatching,
+    frequency boxes, and compass scale. Use invented codes and neutral geography.
+- idea: |
+    ## River-lock traffic control board
+    Source an inland-navigation schematic with lock chambers, signal aspects,
+    vessel queues, water-level marks, gate states, radio points, direction arrows,
+    and status legend. Match the operational panel aesthetic and geometry.
+- idea: |
+    ## Utility outage switching map
+    Locate a fictional electrical distribution one-line with feeders, sectionalizers,
+    open and closed switches, faulted span, repair crew, critical loads, alternate
+    supply route, and state key. Keep it conceptual rather than operationally usable.
+- idea: |
+    ## Solar-farm string layout
+    Pick an engineering plan with panel tables, string groupings, combiner boxes,
+    inverter pads, cable trenches, maintenance lanes, north arrow, and equipment
+    schedule. Rebuild the repeated arrays, routes, and coded region hierarchy.
+- idea: |
+    ## Wind-turbine wake study
+    Find a research figure with an invented turbine array, wind-direction arrow,
+    expanding wake cones, speed-deficit contours, sampling transects, scale, and
+    inset comparison chart. Match the translucent-looking overlaps using flat fills.
+- idea: |
+    ## Carbon-accounting boundary map
+    Source a corporate-neutral lifecycle diagram defining operational boundary,
+    upstream and downstream activities, scope bands, excluded processes, data
+    quality badges, and directional flows. Use fictional entities and values.

@@ -1,0 +1,3364 @@
+{
+  "run": {
+    "started_at": "2026-07-28T04:14:24.085563+00:00",
+    "report_created_at": "2026-07-28T04:19:02.555252+00:00",
+    "config_path": "/Users/dhamma/code/vishvkrit/cruft/configs/3dac1a-respawn-and-rejoin-journey_rubric_pipeline_config.json",
+    "output_dir": "/Users/dhamma/code/vishvkrit/cruft/configs/rubric_pipeline_runs/20260728T041424Z",
+    "report_path": "/Users/dhamma/code/vishvkrit/cruft/configs/rubric_pipeline_runs/20260728T041424Z/rubric_pipeline_report.json",
+    "rubrics_path": "/Users/dhamma/code/vishvkrit/cruft/configs/rubric_pipeline_runs/20260728T041424Z/rubrics.json",
+    "log_path": "/Users/dhamma/code/vishvkrit/cruft/configs/rubric_pipeline_runs/20260728T041424Z/pipeline.log",
+    "model": "google/gemini-3.5-flash",
+    "retries": 3,
+    "repetitions": 3,
+    "batch_size": 3,
+    "judge_max_workers": 12,
+    "negative_predicate_count": 20,
+    "positive_predicate_count": 45
+  },
+  "videos": [
+    {
+      "video_id": "oracle_2662a5e5304ebb2c468b3783",
+      "type": "oracle",
+      "role": "oracle",
+      "source_index": 1,
+      "path": "/Users/dhamma/code/vishvkrit/cruft/fm/video_games/3dac1a-respawn-and-rejoin-journey/videos/2662a5e5304ebb2c468b3783.webm"
+    },
+    {
+      "video_id": "solver_a66b59f8e3934d84b511a526",
+      "type": "solver",
+      "role": "training_solver",
+      "source_index": 2,
+      "path": "/Users/dhamma/code/vishvkrit/cruft/fm/video_games/3dac1a-respawn-and-rejoin-journey/videos/a66b59f8e3934d84b511a526.webm"
+    },
+    {
+      "video_id": "solver_c9671f180fc499a3d561d7d5",
+      "type": "solver",
+      "role": "training_solver",
+      "source_index": 3,
+      "path": "/Users/dhamma/code/vishvkrit/cruft/fm/video_games/3dac1a-respawn-and-rejoin-journey/videos/c9671f180fc499a3d561d7d5.webm"
+    },
+    {
+      "video_id": "solver_b6d97dc9886c676895eb9af4",
+      "type": "solver",
+      "role": "holdout_solver",
+      "source_index": 4,
+      "path": "/Users/dhamma/code/vishvkrit/cruft/fm/video_games/3dac1a-respawn-and-rejoin-journey/videos/b6d97dc9886c676895eb9af4.webm"
+    }
+  ],
+  "rules": {
+    "negative_training_filter": "Keep negative predicates only if they pass 3/3 on each selected training solver video.",
+    "negative_oracle_filter": "Keep negative predicates only if they pass 0/3 on every oracle video.",
+    "positive_uniqueness_review": "Review only predicate text with no video or run context; remove overlapping positive predicates and regenerate replacements until approved.",
+    "positive_oracle_filter": "Keep positive predicates only if they pass 3/3 on every oracle video.",
+    "positive_weighting": "Weight positive predicates as 1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes)).",
+    "negative_weighting": "Weight final negative predicates from holdout judgments as -max(1, ceil(20 * true_votes_on_holdout / total_holdout_votes)).",
+    "holdout_score": "Negative predicates contribute their negative weight when true on holdout; positive predicates contribute their positive weight when true on holdout. Each predicate contributes its full integer weight only when a majority of judgment repetitions match. Normalized scores are clamped to [-4, 1].",
+    "oracle_score": "After final filtering, score every oracle video with a fresh judgment pass over the final predicates. Negative predicates contribute their negative weight when true; positive predicates contribute their positive weight when true. Each predicate contributes its full integer weight only when a majority of judgment repetitions match. Normalized scores are clamped to [-4, 1].",
+    "rubrics_json": "Write only the final filtered predicates to rubrics.json with Vishvkrit-compatible signed integer weights."
+  },
+  "counts": {
+    "negative_created": 20,
+    "negative_after_training": 8,
+    "negative_final": 4,
+    "positive_created": 51,
+    "positive_unique": 45,
+    "positive_final": 43,
+    "final_total": 47
+  },
+  "oracle_score": {
+    "oracle_2662a5e5304ebb2c468b3783": {
+      "raw_score": 130,
+      "max_score": 133,
+      "normalized_score": 0.9774436090225563,
+      "unclamped_normalized_score": 0.9774436090225563
+    }
+  },
+  "holdout_score": {
+    "solver_b6d97dc9886c676895eb9af4": {
+      "raw_score": 23,
+      "max_score": 133,
+      "normalized_score": 0.17293233082706766,
+      "unclamped_normalized_score": 0.17293233082706766
+    }
+  },
+  "predicates": [
+    {
+      "id": "N01",
+      "polarity": "negative",
+      "predicate": "Does the gameplay screen feature a prominent 'Chat' button or input area even though the game is a single-player adventure?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": true,
+      "weight": -20,
+      "weighting": {
+        "assigned": true,
+        "formula": "-max(1, ceil(20 * true_votes_on_holdout / total_holdout_votes))",
+        "true_votes_on_holdout": 3,
+        "total_holdout_votes": 3,
+        "holdout_votes_by_video": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        }
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "negative_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": -20
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "N02",
+      "polarity": "negative",
+      "predicate": "Are character sprites completely devoid of any shadow underneath them, making them appear to float on the grass?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_training_filter",
+      "filtered_reason": "Removed because the negative predicate did not pass 3/3 on every training solver video.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 2,
+            "false_count": 1
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "N03",
+      "polarity": "negative",
+      "predicate": "Do water bodies have perfectly straight, blocky edges with no decorative transitions or shorelines?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": true,
+      "weight": -1,
+      "weighting": {
+        "assigned": true,
+        "formula": "-max(1, ceil(20 * true_votes_on_holdout / total_holdout_votes))",
+        "true_votes_on_holdout": 0,
+        "total_holdout_votes": 3,
+        "holdout_votes_by_video": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        }
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "negative_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "N04",
+      "polarity": "negative",
+      "predicate": "Is there a 'That way is blocked.' message that pops up in a plain black banner at the top of the screen when walking into obstacles?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": true,
+      "weight": -1,
+      "weighting": {
+        "assigned": true,
+        "formula": "-max(1, ceil(20 * true_votes_on_holdout / total_holdout_votes))",
+        "true_votes_on_holdout": 0,
+        "total_holdout_votes": 3,
+        "holdout_votes_by_video": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        }
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "negative_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "N05",
+      "polarity": "negative",
+      "predicate": "Does the chest opening interaction lack any visual particle effects, with the chest lid simply swapping to an open state instantly?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_oracle_filter",
+      "filtered_reason": "Removed because the negative predicate passed on an oracle video at least 1/3 times.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "negative_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 2,
+            "false_count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "N06",
+      "polarity": "negative",
+      "predicate": "Does the game lack any diagonal movement, forcing the player to move strictly in a 4-directional grid?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": true,
+      "weight": -7,
+      "weighting": {
+        "assigned": true,
+        "formula": "-max(1, ceil(20 * true_votes_on_holdout / total_holdout_votes))",
+        "true_votes_on_holdout": 1,
+        "total_holdout_votes": 3,
+        "holdout_votes_by_video": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 1,
+            "false_count": 2
+          }
+        }
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "negative_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 1,
+            "false_count": 2,
+            "matching_votes": 1,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "N07",
+      "polarity": "negative",
+      "predicate": "Are trees and houses completely static, showing no wind-sway or environmental interaction animations?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_oracle_filter",
+      "filtered_reason": "Removed because the negative predicate passed on an oracle video at least 1/3 times.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "negative_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "N08",
+      "polarity": "negative",
+      "predicate": "Is the character creation screen extremely bare, containing only a text input field for the name and a 'Begin' button?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_oracle_filter",
+      "filtered_reason": "Removed because the negative predicate passed on an oracle video at least 1/3 times.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "negative_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 2,
+            "false_count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "N09",
+      "polarity": "negative",
+      "predicate": "Do dialogue boxes overlap the player character or other NPCs due to fixed positioning directly over the interaction area?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_training_filter",
+      "filtered_reason": "Removed because the negative predicate did not pass 3/3 on every training solver video.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "N10",
+      "polarity": "negative",
+      "predicate": "Is the font size in the quest tracker/log extremely small and difficult to read against the dark background?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_training_filter",
+      "filtered_reason": "Removed because the negative predicate did not pass 3/3 on every training solver video.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "N11",
+      "polarity": "negative",
+      "predicate": "Does the game use a standard operating system mouse cursor instead of a custom themed game cursor?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_training_filter",
+      "filtered_reason": "Removed because the negative predicate did not pass 3/3 on every training solver video.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 2,
+            "false_count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "N12",
+      "polarity": "negative",
+      "predicate": "Are there visible grid lines or slight alignment gaps between some of the ground tiles?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_training_filter",
+      "filtered_reason": "Removed because the negative predicate did not pass 3/3 on every training solver video.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "N13",
+      "polarity": "negative",
+      "predicate": "Does the game show notification banners that stack vertically and block a significant portion of the screen?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_training_filter",
+      "filtered_reason": "Removed because the negative predicate did not pass 3/3 on every training solver video.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "N14",
+      "polarity": "negative",
+      "predicate": "Is the player's movement speed locked to a single slow walking pace with no sprint option?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_training_filter",
+      "filtered_reason": "Removed because the negative predicate did not pass 3/3 on every training solver video.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 2,
+            "false_count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "N15",
+      "polarity": "negative",
+      "predicate": "Are the boundaries of the map blocked by repetitive fences rather than natural-looking barriers?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_training_filter",
+      "filtered_reason": "Removed because the negative predicate did not pass 3/3 on every training solver video.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 1,
+            "false_count": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "N16",
+      "polarity": "negative",
+      "predicate": "Does the game lack any day/night cycle or dynamic lighting changes, remaining at a constant flat brightness?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_oracle_filter",
+      "filtered_reason": "Removed because the negative predicate passed on an oracle video at least 1/3 times.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "negative_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "N17",
+      "polarity": "negative",
+      "predicate": "Are there no visual indicators on NPCs (like exclamation marks) to show they have quests, forcing the player to guess who to talk to?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_training_filter",
+      "filtered_reason": "Removed because the negative predicate did not pass 3/3 on every training solver video.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 1,
+            "false_count": 2
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "N18",
+      "polarity": "negative",
+      "predicate": "Does the game lack a proper inventory screen, instead showing acquired items only in text notifications?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_training_filter",
+      "filtered_reason": "Removed because the negative predicate did not pass 3/3 on every training solver video.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 1,
+            "false_count": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "N19",
+      "polarity": "negative",
+      "predicate": "Do enemies or creatures on the map stand completely still with no idle animations?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_training_filter",
+      "filtered_reason": "Removed because the negative predicate did not pass 3/3 on every training solver video.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 2,
+            "false_count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "N20",
+      "polarity": "negative",
+      "predicate": "Is the UI menu at the bottom of the screen designed with plain, solid-colored rectangular blocks that lack decorative borders?",
+      "created_at": "2026-07-28T04:14:58.000968+00:00",
+      "source_stage": "negative_design",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "negative_training_filter",
+      "filtered_reason": "Removed because the negative predicate did not pass 3/3 on every training solver video.",
+      "stage_results": {
+        "negative_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "P01",
+      "polarity": "positive",
+      "predicate": "Is there a retro-style pixel art main menu with a wood-panel background?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 3,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 3,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 2,
+            "false_count": 1
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 1,
+            "false_count": 2
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "polarity": "positive",
+      "predicate": "Does the game allow the player to type in a custom character name before starting?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 3,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 3,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "polarity": "positive",
+      "predicate": "Is a \"Connecting to server...\" screen shown with a progress bar and loading text?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "polarity": "positive",
+      "predicate": "Is there an introductory \"How to play\" overlay detailing basic controls?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "positive_uniqueness_review",
+      "filtered_reason": "P48 is a more specific version of P04, focusing on the visual details of the same 'How to play' tutorial overlay.",
+      "stage_results": {}
+    },
+    {
+      "id": "P05",
+      "polarity": "positive",
+      "predicate": "Does the player character feature a walk animation when moving around the map?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 3,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 2,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 2,
+            "false_count": 1
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 2,
+            "false_count": 1
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "P06",
+      "polarity": "positive",
+      "predicate": "Are there other non-player characters or mobs like rats visible in the environment?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P07",
+      "polarity": "positive",
+      "predicate": "Is there a visual change when the player attacks a rat (e.g., sword swing animation)?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P08",
+      "polarity": "positive",
+      "predicate": "Does the rat flash red or display damage numbers when hit?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "positive_uniqueness_review",
+      "filtered_reason": "P30 is more specific regarding the floating damage numbers visual feature, which overlaps with the damage number aspect of P08.",
+      "stage_results": {}
+    },
+    {
+      "id": "P09",
+      "polarity": "positive",
+      "predicate": "Is there audio feedback (like a slashing sound) when attacking an enemy?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 3,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 3,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "P10",
+      "polarity": "positive",
+      "predicate": "Does a chat bubble appear over the player when they send a message?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P11",
+      "polarity": "positive",
+      "predicate": "Is there a chat log/input bar at the bottom of the screen?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P12",
+      "polarity": "positive",
+      "predicate": "Is there a health bar UI element in the bottom-left corner?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P13",
+      "polarity": "positive",
+      "predicate": "Is there an inventory/equipment UI area showing equipped items like a sword?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P14",
+      "polarity": "positive",
+      "predicate": "Does killing an enemy drop loot, such as a sword or a potion?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P15",
+      "polarity": "positive",
+      "predicate": "Is there a pop-up alert/achievement notification when picking up a new weapon (e.g., \"A True Warrior\")?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 3,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 3,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "P16",
+      "polarity": "positive",
+      "predicate": "Does the player's weapon sprite update visually when they equip a new weapon (e.g., steel sword)?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 3,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 3,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "P17",
+      "polarity": "positive",
+      "predicate": "Is there a smooth transition or camera scroll when moving from one screen area to another?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 3,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 3,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 1,
+            "false_count": 2,
+            "matching_votes": 1,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 1,
+            "false_count": 2,
+            "matching_votes": 1,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "P18",
+      "polarity": "positive",
+      "predicate": "Are there environmental decorations like a well, trees, and houses to make the village look alive?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 3,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 3,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "P19",
+      "polarity": "positive",
+      "predicate": "Does drinking a health potion show a sound effect and a text notification (\"You drink a health potion\")?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P20",
+      "polarity": "positive",
+      "predicate": "Is there a player count indicator in the bottom-right corner of the UI?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 3,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 2,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 2,
+            "false_count": 1
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 2,
+            "false_count": 1
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 1,
+            "false_count": 2,
+            "matching_votes": 1,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "P21",
+      "polarity": "positive",
+      "predicate": "Are there social media sharing buttons (Facebook, Twitter) visible on the main menu and game screen?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P22",
+      "polarity": "positive",
+      "predicate": "Is the environment rendered with clear pathways (dirt roads vs. green grass)?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P23",
+      "polarity": "positive",
+      "predicate": "Does the game support multi-directional movement (up, down, left, right)?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "positive_uniqueness_review",
+      "filtered_reason": "P28 is more specific and visually verifiable than P23, as it focuses on the character's sprite changing direction during multi-directional movement.",
+      "stage_results": {}
+    },
+    {
+      "id": "P24",
+      "polarity": "positive",
+      "predicate": "Are there treasure chests placed in the village?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 3,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 3,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "P25",
+      "polarity": "positive",
+      "predicate": "Is there a clear mouse cursor sprite that changes or guides the player's clicks?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P26",
+      "polarity": "positive",
+      "predicate": "Does the game display a status message at the bottom-left like \"Welcome to BrowserQuest!\" when starting?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P27",
+      "polarity": "positive",
+      "predicate": "Are the houses designed with distinct pixel art details, such as tiled roofs and open doorways?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 5,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 1,
+            "false_count": 2
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P28",
+      "polarity": "positive",
+      "predicate": "Does the player character change direction (facing up, down, left, right) depending on movement?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 3,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 3,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 1,
+            "false_count": 2,
+            "matching_votes": 1,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "P29",
+      "polarity": "positive",
+      "predicate": "Is there a volume control or mute button in the bottom-right UI?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P30",
+      "polarity": "positive",
+      "predicate": "Does the game display floating damage numbers indicating the exact damage dealt (e.g., \"-6\")?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P31",
+      "polarity": "positive",
+      "predicate": "Is there a level boundary or water body (pond/lake) to define map edges?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P32",
+      "polarity": "positive",
+      "predicate": "Does the game load quickly from the character creation screen to the main world?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P33",
+      "polarity": "positive",
+      "predicate": "Are the fonts used in the UI clean, readable, and consistent with the pixel art aesthetic?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P34",
+      "polarity": "positive",
+      "predicate": "Is there an achievement icon shown in the notification pop-up?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "positive_uniqueness_review",
+      "filtered_reason": "P15 covers the presence of the achievement notification pop-up, making the specific icon requirement in P34 redundant.",
+      "stage_results": {}
+    },
+    {
+      "id": "P35",
+      "polarity": "positive",
+      "predicate": "Does the character's movement feel responsive to mouse clicks?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P36",
+      "polarity": "positive",
+      "predicate": "Are there shadows under characters and objects to ground them in the environment?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "positive_oracle_filter",
+      "filtered_reason": "Removed because the positive predicate did not pass 3/3 on every oracle video.",
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 2,
+            "false_count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P37",
+      "polarity": "positive",
+      "predicate": "Does the game run at a smooth frame rate without noticeable stuttering?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P38",
+      "polarity": "positive",
+      "predicate": "Is there a red circular crosshair or target marker indicating where the player clicked to move?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "positive_oracle_filter",
+      "filtered_reason": "Removed because the positive predicate did not pass 3/3 on every oracle video.",
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 1,
+            "false_count": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "P39",
+      "polarity": "positive",
+      "predicate": "Does the player chat feature support typing arbitrary messages (e.g., \"Hello\")?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P40",
+      "polarity": "positive",
+      "predicate": "Is the player's name displayed directly above their character?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P41",
+      "polarity": "positive",
+      "predicate": "Does the game feature distinct sound effects for different actions, such as picking up an item versus attacking?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "positive_uniqueness_review",
+      "filtered_reason": "P09 is a more specific predicate focusing on the audio feedback for attacking, which is covered more broadly in P41.",
+      "stage_results": {}
+    },
+    {
+      "id": "P42",
+      "polarity": "positive",
+      "predicate": "Is there a visual indicator (like a sword icon) in the bottom bar representing the currently equipped weapon?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": false,
+      "weight": null,
+      "weighting": {
+        "assigned": false,
+        "reason": "Predicate was filtered out before final weighting."
+      },
+      "score_when_value": null,
+      "filtered_stage": "positive_uniqueness_review",
+      "filtered_reason": "P13 and P42 both measure the UI representation of the equipped weapon; P13 is more general and covers the inventory/equipment UI area.",
+      "stage_results": {}
+    },
+    {
+      "id": "P43",
+      "polarity": "positive",
+      "predicate": "Are there decorative rocks and vegetation scattered across the grass to enhance the map's visual variety?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P44",
+      "polarity": "positive",
+      "predicate": "Does the UI frame the gameplay area neatly with a dark border containing controls and metadata?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 1,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 0,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 3,
+            "false_count": 0
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 2,
+            "false_count": 1,
+            "matching_votes": 2,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "P45",
+      "polarity": "positive",
+      "predicate": "Is there an option to close the tutorial/help screen by clicking anywhere?",
+      "created_at": "2026-07-28T04:14:46.283887+00:00",
+      "source_stage": "positive_design_initial",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P46",
+      "polarity": "positive",
+      "predicate": "Does the character creation screen feature a mini pixel art preview of the character directly above the name input field?",
+      "created_at": "2026-07-28T04:15:11.216022+00:00",
+      "source_stage": "positive_design_replacement_round_1",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P47",
+      "polarity": "positive",
+      "predicate": "Does the loading screen feature a small animated creature crawling along the progress bar?",
+      "created_at": "2026-07-28T04:15:11.216022+00:00",
+      "source_stage": "positive_design_replacement_round_1",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P48",
+      "polarity": "positive",
+      "predicate": "Does the 'How to play' tutorial overlay include a mouse illustration to visually explain the mouse controls?",
+      "created_at": "2026-07-28T04:15:11.216022+00:00",
+      "source_stage": "positive_design_replacement_round_1",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P49",
+      "polarity": "positive",
+      "predicate": "Is there a settings button represented by a gear icon in the bottom-right corner of the UI?",
+      "created_at": "2026-07-28T04:15:32.436816+00:00",
+      "source_stage": "positive_design_replacement_round_2",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 1,
+            "false_count": 2,
+            "matching_votes": 1,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P50",
+      "polarity": "positive",
+      "predicate": "Does the character creation scroll menu feature a red ribbon bookmark with an 'i' (information) icon in its top-right corner?",
+      "created_at": "2026-07-28T04:15:32.436816+00:00",
+      "source_stage": "positive_design_replacement_round_2",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 0,
+            "false_count": 3,
+            "matching_votes": 0,
+            "passed": false,
+            "score_when_value": true,
+            "score_contribution": 0
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "P51",
+      "polarity": "positive",
+      "predicate": "Does the game display a text notification at the bottom left of the screen when the player defeats an enemy (e.g., 'You killed a rat')?",
+      "created_at": "2026-07-28T04:15:52.578003+00:00",
+      "source_stage": "positive_design_replacement_round_3",
+      "selected_for_final": true,
+      "weight": 5,
+      "weighting": {
+        "assigned": true,
+        "formula": "1 if false_votes == 0 else min(5, 1 + ceil(4 * false_votes / total_training_votes))",
+        "false_votes_on_training_solvers": 6,
+        "total_training_votes": 6
+      },
+      "score_when_value": true,
+      "filtered_stage": null,
+      "filtered_reason": null,
+      "stage_results": {
+        "positive_oracle": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0
+          }
+        },
+        "positive_training": {
+          "solver_a66b59f8e3934d84b511a526": {
+            "true_count": 0,
+            "false_count": 3
+          },
+          "solver_c9671f180fc499a3d561d7d5": {
+            "true_count": 0,
+            "false_count": 3
+          }
+        },
+        "holdout": {
+          "solver_b6d97dc9886c676895eb9af4": {
+            "true_count": 2,
+            "false_count": 1,
+            "matching_votes": 2,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        },
+        "oracle_score": {
+          "oracle_2662a5e5304ebb2c468b3783": {
+            "true_count": 3,
+            "false_count": 0,
+            "matching_votes": 3,
+            "passed": true,
+            "score_when_value": true,
+            "score_contribution": 5
+          }
+        }
+      }
+    }
+  ]
+}

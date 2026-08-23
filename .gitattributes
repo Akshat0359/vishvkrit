@@ -1,0 +1,4 @@
+pipelines/pharrell-williams-pipeline/example-task/environment/resources/source_pack/*.flac filter=lfs diff=lfs merge=lfs -text
+pipelines/pharrell-williams-pipeline/example-task/tests/reference.wav filter=lfs diff=lfs merge=lfs -text
+pipelines/ovo-sound-pipeline/ovo-example-task/environment/resources/source_pack/*.flac filter=lfs diff=lfs merge=lfs -text
+pipelines/ovo-sound-pipeline/ovo-example-task/tests/reference.wav filter=lfs diff=lfs merge=lfs -text

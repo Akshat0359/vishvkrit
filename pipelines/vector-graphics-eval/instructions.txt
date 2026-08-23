@@ -1,0 +1,239 @@
+Build one complete Vishvkrit benchmark task at `{TASK_PATH}` from the idea below.
+Use `{TEMPLATE_PATH}` as the required layout and verifier implementation.
+Replace the example artwork, raster reference, solution SVG, source metadata,
+solver instructions, and rubric content with one coherent task-specific vector
+reconstruction challenge.
+
+Per-task seed:
+
+{PREAMBLE}
+
+Idea:
+
+{IDEA}
+
+Prior gate feedback, if this is a retry:
+
+{FEEDBACK}
+
+## Assignment
+
+Create an exact-target Inkscape task. The solver sees a raster artwork in a
+desktop window titled "Reference Image" and reconstructs it as native vector
+objects using only Inkscape through the `computer` MCP server. The only
+submitted file is:
+
+- `/workspace/output.svg`
+
+This is the general vector-reconstruction pipeline, not a logo pipeline. Never
+choose a logo, wordmark, brand mark, standalone app icon, or trademarked design.
+Use the supplied idea to choose a diagram, chart, map, pattern, flat
+illustration, poster/infographic, or UI composition. Favor a reproducible middle
+ground: enough objects, relationships, text, colors, strokes, or path detail to
+be a real reconstruction task, but feasible by hand in Inkscape within roughly
+45 minutes. Avoid photographs, auto-traces, dense scientific/anatomical art,
+complex filter effects, gradient meshes, or a design dominated by one opaque
+path.
+
+The solver must not receive the upstream SVG or a filesystem-readable copy of
+the raster. Keep exactly two byte-identical raster copies in the task package:
+`environment/resources/data/input.png` for the computer sidecar and
+`tests/reference/input.png` for verification. Harbor uploads `tests/` only
+after the agent phase. Do not copy either raster into
+`environment/main.Dockerfile`, the main service, `/workspace`, `/downloads`,
+task-root `data/`, or any other solver-visible location. Do not create
+`environment/resources/source/`. Run `feh` as a dedicated
+`referenceviewer` identity, never as root or `inkscapeuser`. Keep the resource
+directory `root:referenceviewer` mode 750 and its files mode 640; keep the
+viewer's working directory `root:referenceviewer` mode 550 so `feh` cannot
+export a clone there. The unprivileged Inkscape process must not read either
+path. Keep recorded computer screenshots in a sidecar-only volume; never mount
+that volume into the main solver container. Create transient screenshot files
+only inside a root-only directory and remove each one immediately after reading
+it. The computer sidecar must keep external egress blocked while retaining its
+local connection to the main container.
+
+## Source and oracle
+
+Select one concrete vector file with a permissive license from a source such as
+Wikimedia Commons, Openclipart, FreeSVG, PublicDomainVectors, or an individually
+verified permissive SVG Repo item. Allowed licenses are Public Domain, CC0,
+CC BY, MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, and ISC. Do not use
+share-alike, GFDL, GPL/LGPL, NC, ND, proprietary, editorial-only, fair-use, or
+unclear licensing.
+
+Record the item page, direct SVG URL, title, author/attribution, access date,
+license, and derived files in both `task.toml` and `environment/SOURCES.md`.
+Use a concrete item page rather than a search or collection page.
+
+Clean the selected SVG into vector-only `solution/output.svg`. It must not
+contain raster images, scripts, event handlers, foreign objects, external
+references, entities, or external styles. Render
+`environment/resources/data/input.png` from that exact solution with
+`rsvg-convert`, on white, at a fixed practical size such as 512x512. Use the
+same dimensions and renderer that the verifier will use so the oracle score is
+1.0. Copy that exact PNG byte-for-byte to `tests/reference/input.png`; do not
+re-render the verifier copy separately. Ensure text/fonts render consistently
+in the verifier image.
+
+Preserve the template's supervised viewer lifecycle. Start Inkscape and dismiss
+its startup windows before launching `feh`; retry viewer process-creation or
+missing-window failures up to three times; retain both the live process and
+visible `Reference Image` window ID; position the window; then fail desktop
+startup unless the process and visible window still exist. Keep the taskbar so
+the solver can switch between Inkscape and `Reference Image`.
+
+The solution script must only copy the prebuilt solution SVG:
+
+```
+set -euo pipefail
+mkdir -p /workspace
+cp /solution/output.svg /workspace/output.svg
+```
+
+It must never read `/tests`, the staged reference, or verifier artifacts.
+
+## Fixed hybrid scoring contract
+
+Preserve the template scoring architecture and code:
+
+- valid SVG raster similarity contributes exactly 50% of the final reward;
+- grouped binary VLM rubrics contribute exactly 50%;
+- final reward is `0.5 * deterministic_score + 0.5 * vlm_score`;
+- invalid, unsafe, externally linked, raster-embedded, unreadable, or visibly
+  blank output receives 0 before any VLM call;
+- the deterministic component retains the template SSIM, LPIPS, edge IoU,
+  Chamfer, Hausdorff, color-similarity, and foreground-masked RMSE formula;
+- the VLM receives only the exact reference PNG and exact candidate render used
+  by deterministic scoring, never desktop screenshots;
+- missing or malformed judge fields receive no rubric credit.
+
+Do not change the weights, deterministic formula/calibration, safety gate,
+OpenRouter client, judge evidence order, or prompt-injection defense. Do not add
+reward for SVG path count, object names, layers, editability, screenshots, or
+other properties that cannot be judged from the visible target.
+
+## Task-specific rubrics
+
+Write task-specific groups to `tests/rubrics.json`, then make
+`rubrics/rubrics.json` byte-identical.
+
+- Include at least 15 rubric items, with at most five per group.
+- Use the VLM half only for visible facts that generic pixel and edge metrics
+  cannot reliably understand: exact element identity and count, readable text
+  or data, semantic completeness, connector endpoints and direction, topology,
+  containment, layering, ordering, repetition logic, and specific unwanted
+  extras. For charts or diagrams, emphasize labels, values, legends, connector
+  meaning, and topology. For illustrations and patterns, emphasize named-part
+  inventory, occlusion/layer order, motif logic, and distinctive local details.
+  Do not force logo concepts into any task.
+- Every rubric fact must be visibly present in the original reference image.
+  The reference image is the sole authority: do not invent criteria from the
+  source SVG, task description, idea seed, metadata, common conventions, or an
+  idealized reconstruction. If an object, label, relationship, or detail is not
+  clearly visible in the reference, omit it from the rubrics.
+- Do not spend VLM rubric items on generic visual similarity such as overall
+  composition, approximate size or placement, broad color/palette agreement,
+  generic fill/stroke resemblance, or undifferentiated style quality. SSIM,
+  LPIPS, edge IoU, Chamfer, Hausdorff, color similarity, and RMSE already score
+  those properties. A local appearance detail is eligible only when it is
+  distinctive, precisely named, and bound to a particular object or relation.
+- Award no easy presence points. Merely including the main subject, background,
+  frame, dominant color, or a roughly similar object is insufficient. Each
+  item must test one exact, independently falsifiable fact. For every predicate,
+  a plausible near-miss must make it false while still allowing the candidate
+  to look broadly similar under generic image metrics.
+- At least three predicates must explicitly test integrity against a concrete
+  failure mode: an extra or duplicated element, a missing expected element, an
+  incorrect count, a reversed relationship, or contradictory visible content.
+  Phrase these as positive pass conditions with weights from 1 through 5; do
+  not introduce negative weights.
+- Do not split one fact into several paraphrased items or combine separable
+  facts into one broad checklist. Each item should have a distinct visible
+  counterexample and should fail when any clause in its predicate is unmet.
+- Add at least 12 concrete phrases to
+  `tests/verifier_config.json` under `rubric_specificity_terms`.
+- Repeat at least one phrase exactly in every predicate. Use at least four
+  distinct phrases per group and at least 12 across all predicates.
+- Concrete phrases should name visible text, objects, relationships, colors,
+  regions, or distinctive placements. Generic terms such as “layout,”
+  “composition,” “reference,” “image,” “style,” or “shape” are not anchors.
+- Each item must contain exactly `name`, `predicate`, and `weight`; names are
+  unique snake_case, predicates are objective yes/no questions under 400
+  characters, and integer weights are 1 through 5.
+- Each group may contain only `group`, optional `guidance`, and `items`.
+- Avoid duplicate criteria, subjective praise, hidden implementation facts,
+  long alternative lists, and contrast filler such as “not just,” “instead
+  of,” or “rather than.”
+
+Every predicate must be answerable from the two static images and must demand a
+close exact-target match. Prefer several narrow observable checks over one broad
+“overall similarity” criterion. Before finalizing, mentally construct a
+different near-miss for every item and rewrite any predicate that would still
+receive credit.
+
+## Solver-facing instruction
+
+Keep `instruction.md` under 1000 words. Tell the solver to inspect the visible
+reference, use Inkscape via the `computer` tools only, reconstruct native vector
+objects, capture screenshots during the workflow, and export
+`/workspace/output.svg`. Explicitly prohibit terminal/shell/code/filesystem
+inspection, internet or outside-source lookup, and embedding the raster
+reference. Say that `/workspace/output.svg` is the only submitted deliverable
+and include this exact line:
+
+`All deliverables should be under /workspace/`
+
+Do not reveal `/workspace/input.png`, hidden solution/test paths, exact metric
+weights, rubric predicates, source SVG details, or verifier internals.
+
+## Required final layout
+
+```
+task.toml
+instruction.md
+environment/docker-compose.yaml
+environment/main.Dockerfile
+environment/computer-mcp.Dockerfile
+environment/computer-mcp/server.py
+environment/computer-mcp/image-setup.sh
+environment/SOURCES.md
+environment/resources/data/input.png
+solution/solve.sh
+solution/output.svg
+tests/test.sh
+tests/reference/input.png
+tests/harness/grade.py
+tests/harness/artifact_judge.py
+tests/harness/openrouter_client.py
+tests/validators/validate.py
+tests/verifier_config.json
+tests/rubrics.json
+rubrics/rubrics.json
+```
+
+Keep Vishvkrit `schema_version = "1.2"`, `group = "general"`, and:
+
+```
+artifacts = [{ source = "/workspace/output.svg", destination = "output/output.svg" }]
+```
+
+Preserve this verifier credential block exactly:
+
+```
+[verifier.env]
+OPENROUTER_API_KEY = "${OPENROUTER_API_KEY:-}"
+LLM_JUDGE_API_KEY = "${LLM_JUDGE_API_KEY:-}"
+```
+
+Keep `[environment].allow_internet = true` because the verifier needs
+OpenRouter. This does not authorize solver browsing: the solver is GUI-only and
+the computer-mcp sidecar must retain `BLOCK_EXTERNAL_EGRESS=1` plus `NET_ADMIN`.
+Keep exactly one MCP server, `computer` at
+`http://computer-mcp:8000/mcp`. Do not add `network_mode`.
+
+Do not add a `[traces]` table; the pipeline writes canonical oracle, NOP, and
+four solver trace URIs after calibration. Before finishing, verify that the
+oracle produces the only required SVG and scores 1.0, NOP scores 0.0, both
+rubric files are byte-identical, all specificity anchors pass, and no upstream
+SVG or raster file is solver-visible.

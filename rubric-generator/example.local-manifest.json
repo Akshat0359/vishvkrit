@@ -1,0 +1,26 @@
+{
+  "task_id": "replace-with-task-id",
+  "instruction_path": "/absolute/path/to/task/instruction.md",
+  "videos": [
+    {
+      "id": "oracle-1",
+      "role": "oracle",
+      "path": "/absolute/path/to/oracle.mp4"
+    },
+    {
+      "id": "training-solver-1",
+      "role": "training_solver",
+      "path": "/absolute/path/to/training-solver-1.mp4"
+    },
+    {
+      "id": "training-solver-2",
+      "role": "training_solver",
+      "path": "/absolute/path/to/training-solver-2.mp4"
+    },
+    {
+      "id": "holdout-solver-1",
+      "role": "holdout_solver",
+      "path": "/absolute/path/to/untouched-holdout.mp4"
+    }
+  ]
+}

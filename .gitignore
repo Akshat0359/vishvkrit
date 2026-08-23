@@ -1,0 +1,17 @@
+.credentials.yaml
+.credentials*.yaml
+pipelines/*/.credentials.yaml
+.mm.env
+.runs/
+logs/
+tasks/
+runs.config.json
+.tokenpool
+cruft
+.claude/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+.DS_Store

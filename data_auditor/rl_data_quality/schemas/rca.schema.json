@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id", "criteria_rca", "task_level_assessment"],
+  "properties": {
+    "task_id": {"type": "string"},
+    "criteria_rca": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["criterion_key", "primary_issue", "evidence", "confidence", "needs_output_review"],
+        "properties": {
+          "criterion_key": {"type": "string"},
+          "primary_issue": {
+            "type": "string",
+            "enum": [
+              "GENUINE_FAILURE",
+              "RUBRIC_INACCURATE",
+              "RUBRIC_DESIGN",
+              "DATA_ISSUE",
+              "GRADER_FALSE_POSITIVE",
+              "GRADER_TRUNCATION"
+            ]
+          },
+          "evidence": {"type": "string"},
+          "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
+          "needs_output_review": {"type": "boolean"}
+        }
+      }
+    },
+    "task_level_assessment": {"type": "string"}
+  }
+}

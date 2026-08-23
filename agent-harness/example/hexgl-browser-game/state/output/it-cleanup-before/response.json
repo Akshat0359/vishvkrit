@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "action": "stop",
+  "action_name": "it-cleanup-before",
+  "sessionDir": "/Users/dhamma/code/test2/recordings/action-harness-run-2026-06-29T06-27-09-121Z",
+  "screenshot": "/Users/dhamma/code/test2/state/output/it-cleanup-before/999-final.png",
+  "state": {
+    "generic": {
+      "url": "http://127.0.0.1:8765/index.html",
+      "title": "HexGL by BKcore",
+      "viewport": {
+        "width": 1024,
+        "height": 620,
+        "devicePixelRatio": 1
+      },
+      "activeElement": {
+        "tagName": "BODY",
+        "id": null,
+        "className": ""
+      },
+      "canvases": [
+        {
+          "index": 0,
+          "width": 1024,
+          "height": 620,
+          "clientWidth": 0,
+          "clientHeight": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "index": 1,
+          "width": 1024,
+          "height": 620,
+          "clientWidth": 0,
+          "clientHeight": 0,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "timestamp": "2026-06-29T06:28:18.632Z"
+    }
+  },
+  "video": "/Users/dhamma/code/test2/recordings/action-harness-run-2026-06-29T06-27-09-121Z/video/page@b47c8745390d558487d1b0fff32cc0c4.webm",
+  "outputDir": "/Users/dhamma/code/test2/state/output/it-cleanup-before",
+  "responsePath": "/Users/dhamma/code/test2/state/output/it-cleanup-before/response.json"
+}

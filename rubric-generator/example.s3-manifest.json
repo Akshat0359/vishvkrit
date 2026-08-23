@@ -1,0 +1,26 @@
+{
+  "task_id": "replace-with-task-id",
+  "instruction": "Paste the exact visible task instruction here.",
+  "videos": [
+    {
+      "id": "oracle-1",
+      "role": "oracle",
+      "s3_uri": "s3://bucket/verified/oracle.mp4"
+    },
+    {
+      "id": "training-solver-1",
+      "role": "training_solver",
+      "s3_uri": "s3://bucket/verified/training-solver-1.mp4"
+    },
+    {
+      "id": "training-solver-2",
+      "role": "training_solver",
+      "s3_uri": "s3://bucket/verified/training-solver-2.mp4"
+    },
+    {
+      "id": "holdout-solver-1",
+      "role": "holdout_solver",
+      "s3_uri": "s3://bucket/verified/untouched-holdout.mp4"
+    }
+  ]
+}

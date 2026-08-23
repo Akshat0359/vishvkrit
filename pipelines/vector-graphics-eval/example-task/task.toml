@@ -1,0 +1,63 @@
+schema_version = "1.2"
+group = "general"
+artifacts = [{ source = "/workspace/output.svg", destination = "output/output.svg" }]
+
+[task]
+name = "harbor/example-task"
+description = "Reconstruct a supplied raster process-state diagram as editable vector graphics in Inkscape."
+authors = []
+keywords = ["inkscape", "svg", "vector", "diagram", "reconstruction", "desktop-gui", "computer-use"]
+
+[[sources]]
+source_name = "Wikimedia Commons: Diagramme etat processus simple.svg"
+source_url = "https://commons.wikimedia.org/wiki/File:Diagramme_etat_processus_simple.svg"
+source_license = "Public domain"
+author = "Romainhk and Pethrus"
+access_date = "2026-07-25"
+direct_svg_url = "https://commons.wikimedia.org/wiki/Special:Redirect/file/Diagramme%20etat%20processus%20simple.svg"
+derived_files = ["environment/resources/data/input.png", "tests/reference/input.png", "solution/output.svg"]
+notes = "The solver sees the 512x512 raster only through the Reference Image desktop window. A byte-identical verifier copy remains under tests/ and is uploaded only after the agent phase. The source SVG is retained solely as the oracle solution."
+
+[metadata]
+source = "inkscape-vector-construction-rubric"
+task-type = "A"
+difficulty = "hard"
+category = "computer-use"
+subcategory = "vector-reconstruction"
+tags = ["computer-use", "x11", "inkscape", "svg", "vector", "diagram", "mcp"]
+modalities = ["screenshot", "image"]
+action_kinds = ["gui"]
+coding_actions = false
+terminal_policy = "none"
+grading = "hybrid-deterministic-and-multimodal-rubric-judge"
+target_duration_minutes = 45
+parser_name = "pytest"
+
+[agent]
+timeout_sec = 2700.0
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 1200.0
+
+[verifier.env]
+OPENROUTER_API_KEY = "${OPENROUTER_API_KEY:-}"
+LLM_JUDGE_API_KEY = "${LLM_JUDGE_API_KEY:-}"
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+gpus = 0
+allow_internet = true
+
+[[environment.mcp_servers]]
+name = "computer"
+transport = "streamable-http"
+url = "http://computer-mcp:8000/mcp"
+args = []
+
+[environment.env]
+NO_PROXY = "computer-mcp,localhost,127.0.0.1"
+no_proxy = "computer-mcp,localhost,127.0.0.1"

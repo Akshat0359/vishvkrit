@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "videoediting-rubrics-generator-4"
+version = "0.4.0"
+description = "Fair, instruction-grounded, discriminative rubric mining for video-editing tasks"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+videoediting-rubrics-generator-4 = "rubrics_generator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,16 @@
+{
+  "name": "action-harness",
+  "version": "2.0.0",
+  "private": true,
+  "type": "commonjs",
+  "bin": {
+    "action-harness": "bin/action-harness.js"
+  },
+  "scripts": {
+    "cli": "node bin/action-harness.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright": "^1.57.0"
+  }
+}
